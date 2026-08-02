@@ -61,7 +61,80 @@ function updateExperienceTimer() {
 }
 
 updateExperienceTimer();
-setInterval(updateExperienceTimer, 12 * 60 * 60 * 1000);
+setInterval(updateExperienceTimer, 10 * 60 * 1000);
+
+// LAST UPDATED TIMER
+function formatLastUpdated(diffMs) {
+  const totalSeconds = Math.floor(diffMs / 1000);
+  if (totalSeconds < 60) return "just now";
+
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  if (totalMinutes < 60) {
+    return `${totalMinutes} minute${totalMinutes === 1 ? "" : "s"} ago`;
+  }
+
+  const totalHours = Math.floor(totalMinutes / 60);
+  if (totalHours < 24) {
+    return `${totalHours} hour${totalHours === 1 ? "" : "s"} ago`;
+  }
+
+  const totalDays = Math.floor(totalHours / 24);
+  return `${totalDays} day${totalDays === 1 ? "" : "s"} ago`;
+}
+
+async function getSiteLastUpdatedDate() {
+  try {
+    const response = await fetch("https://api.github.com/repos/shrikrishnan/shrikrishnan.me/commits/main", {
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const commitDate = data?.commit?.author?.date;
+      if (commitDate) {
+        const parsed = new Date(commitDate);
+        if (!Number.isNaN(parsed.getTime())) {
+          return parsed;
+        }
+      }
+    }
+  } catch (err) {
+    // Fallback below handles network/rate-limit or API issues.
+  }
+
+  const fallback = new Date(document.lastModified);
+  return Number.isNaN(fallback.getTime()) ? null : fallback;
+}
+
+async function updateLastUpdatedTimer() {
+  const dateEl = document.getElementById("last-updated-date");
+  const agoEl = document.getElementById("last-updated-ago");
+  if (!dateEl || !agoEl) return;
+
+  const modifiedDate = await getSiteLastUpdatedDate();
+  if (!modifiedDate) {
+    dateEl.textContent = "unknown";
+    agoEl.textContent = "unknown";
+    return;
+  }
+
+  dateEl.textContent = modifiedDate.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+
+  const diffMs = Date.now() - modifiedDate.getTime();
+  agoEl.textContent = formatLastUpdated(Math.max(0, diffMs));
+}
+
+updateLastUpdatedTimer();
+setInterval(updateLastUpdatedTimer, 60 * 1000);
 
 // SECTION SCROLL REVEAL ANIMATION
 const sectionEls = document.querySelectorAll('.section');
