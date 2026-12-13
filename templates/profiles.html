@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Generated from data/profile.json by scripts/build.mjs. Edit the JSON or templates/profiles.html, not this file. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}}</title>
+
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="{{name}}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{pageUrl}}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{shareDescription}}">
+  <meta property="og:url" content="{{pageUrl}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="48x48" href="../resource/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../resource/shri-32-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../resource/shri-16-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../resource/apple-touch-icon.png">
+
+  <script>
+    // Runs before first paint so the page does not flash the wrong theme.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v={{cssVersion}}" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../">{{shortName}}</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <section class="hero">
+        <h1>{{heading}}</h1>
+        <p class="lede">{{lede}}</p>
+      </section>
+
+      {{groups}}
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="current-year">{{year}}</span> {{name}}</p>
+    </div>
+  </footer>
+
+  <script src="../main.js?v={{jsVersion}}" defer></script>
+</body>
+
+</html>

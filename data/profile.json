@@ -1,0 +1,524 @@
+{
+  "site": {
+    "url": "https://shrikrishnan.me/",
+    "name": "Shrikrishnan Balakrishnan",
+    "shortName": "Shrikrishnan B.",
+    "title": "Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai",
+    "description": "Shrikrishnan Balakrishnan is a senior Java backend developer in Chennai. 6+ years building and running backend services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+    "shareDescription": "Java backend developer who owns services end to end: Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+    "ogImage": "https://shrikrishnan.me/resource/og-image.png",
+    "ogImageAlt": "Shrikrishnan Balakrishnan, senior Java backend developer",
+    "googleSiteVerification": "2bmmRzNVXngbQhUSY9ne6aHtNynAoP-0jqNMYRoD-Rw"
+  },
+
+  "person": {
+    "role": "Senior Java backend developer",
+    "jobTitle": "Senior Software Development Engineer",
+    "description": "Senior Java backend developer with 6+ years of experience building and running services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+    "city": "Chennai",
+    "country": "IN",
+    "locationText": "Chennai, India",
+    "email": "b.shrikrishnan@gmail.com",
+    "phone": "+917418144913",
+    "phoneIntl": "+91-7418144913",
+    "phoneDisplay": "+91 74181 44913",
+    "employer": "BMW Techworks India Pvt Ltd",
+    "employerShort": "BMW Techworks India",
+    "portrait": {
+      "src": "./resource/portrait.jpg",
+      "alt": "Shrikrishnan Balakrishnan"
+    },
+    "resume": {
+      "file": "./resource/shrikrishnan_6y_9m_backend_developer.pdf",
+      "downloadName": "Shrikrishnan_Balakrishnan_Resume.pdf"
+    }
+  },
+
+  "links": {
+    "linkedin": {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shrikrishnanbalakrishnan/"
+    },
+    "github": { "label": "GitHub", "url": "https://github.com/shrikrishnan" },
+    "leetcode": {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/shrikrishnan_balakrishnan/"
+    }
+  },
+
+  "hero": {
+    "lede": "I own backend services end to end: Java on Quarkus and Spring Boot, the AWS infrastructure under them in Terraform, and the pipelines, security gates and AI agents that ship them. When a feature needs a front end, I build that in Angular too, with AI agents doing the repetitive parts: Figma designs to components, and Playwright tests.",
+    "links": ["linkedin", "github"]
+  },
+
+  "about": [
+    "I am a Java backend developer with six-plus years of experience: REST APIs, microservices, data pipelines and the cloud infrastructure underneath them. Since 2025 I have been at BMW Techworks India, where I design, build, deploy and monitor services with Quarkus, PostgreSQL, Flyway, AWS and Terraform, plus Angular for the front end when needed.",
+    "A growing part of the job is making delivery faster and safer. That means shared GitHub Actions workflows, code quality and security gates, and AI agents (GitHub Copilot custom agents, skills and Python-based MCP servers) that take over repetitive work, on the front end as well as the back end. If you are hiring for Java backend work, or want to talk about developer tooling, email me."
+  ],
+
+  "experience": [
+    {
+      "role": "Senior Software Development Engineer",
+      "company": "BMW Techworks India Pvt Ltd",
+      "start": "2025-07-28",
+      "end": null,
+      "bullets": [
+        "Build and run cloud-native full-stack applications with Java, Quarkus, Spring Boot, Angular, TypeScript, PostgreSQL and AWS.",
+        "Migrated a legacy Spring Jersey platform to Quarkus. Startup time improved by more than 80%, with lower memory use and higher throughput.",
+        "Provisioned the AWS setup with Terraform: RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, ElastiCache and S3.",
+        "Wrote reusable GitHub Actions workflows for build, test, SonarQube, security scanning, Docker images and deployments. Release effort dropped by about 90%.",
+        "Built 8+ AI developer agents on GitHub Copilot (agent files, skills, MCP servers) for Jira-to-pull-request and repository automation, and use agents on the Angular front end for Figma-to-component work and Playwright tests."
+      ],
+      "stack": [
+        "Java",
+        "Quarkus",
+        "Spring Boot",
+        "Angular",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "Flyway",
+        "AWS",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "ArgoCD",
+        "GitHub Actions",
+        "SonarQube",
+        "CodeQL",
+        "Wiz",
+        "Playwright",
+        "Grafana",
+        "Loki",
+        "OAuth2/OIDC",
+        "GitHub Copilot",
+        "MCP"
+      ]
+    },
+    {
+      "role": "Module Leader",
+      "company": "Aspire Systems",
+      "start": "2025-06-06",
+      "end": "2025-07-25",
+      "bullets": [
+        "Built microservices with Spring Boot, registered with Eureka for service discovery.",
+        "Built a key microservice for the With app (Spring Boot and Angular), improving performance by 30%.",
+        "Designed a secure API Gateway that cut response times by 25%.",
+        "Deployed to AWS (EC2, RDS, S3) at 99.9% uptime, supporting 10,000+ concurrent users.",
+        "Delivered 10+ REST APIs and led an 8-member team. Test coverage was 85% with JUnit and Mockito."
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Spring Cloud",
+        "Eureka",
+        "JPA",
+        "Hibernate",
+        "PostgreSQL",
+        "Angular",
+        "AWS",
+        "Grafana",
+        "Trivy"
+      ]
+    },
+    {
+      "role": "Senior Software Engineer",
+      "company": "Hapag-Lloyd AG",
+      "start": "2023-08-16",
+      "end": "2025-05-22",
+      "bullets": [
+        "Moved the vessel scheduling process to microservices, improving scalability and cutting operating cost by 40%.",
+        "Built a Kafka pipeline that migrated 578 million records from DB2 to PostgreSQL with zero downtime.",
+        "Designed the Operation Vessel Schedule REST APIs with real-time data sync and Grafana observability.",
+        "Automated the OVS integration with Maersk, reducing manual effort by 80%.",
+        "Cut latency by 60% and improved maintainability by 30% with modular, SOLID-based design."
+      ],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "JPA",
+        "EclipseLink",
+        "Querydsl",
+        "Kafka",
+        "PostgreSQL",
+        "DB2",
+        "Apache FreeMarker",
+        "Grafana"
+      ]
+    },
+    {
+      "role": "Senior Analyst",
+      "company": "Wipro",
+      "start": "2019-09-09",
+      "end": "2023-06-29",
+      "bullets": [
+        "Led development of enterprise applications in Core Java, JEE, Spring Boot and JPA.",
+        "Optimised existing services, cutting operational cost by 50%.",
+        "Reduced critical bugs in 401(k) plan modules by 95%.",
+        "Automated web testing, bringing regression time down from 8 hours to 2.",
+        "Mentored a three-person team on microservices and clean code."
+      ],
+      "stack": [
+        "Core Java",
+        "JEE",
+        "Spring Boot",
+        "JPA",
+        "REST",
+        "SQL",
+        "Maven",
+        "JUnit",
+        "Mockito"
+      ]
+    }
+  ],
+
+  "skills": [
+    {
+      "group": "Backend",
+      "items": [
+        "Java 21",
+        "Quarkus (REST, Hibernate and Panache, SmallRye)",
+        "Spring Boot",
+        "Spring Cloud",
+        "Hibernate",
+        "JPA",
+        "EclipseLink",
+        "Querydsl",
+        "microservices",
+        "Apache Kafka"
+      ]
+    },
+    {
+      "group": "APIs and security",
+      "items": [
+        "REST",
+        "OpenAPI and Swagger",
+        "OAuth2 and OpenID Connect",
+        "JWT",
+        "API Gateway"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "PostgreSQL",
+        "Flyway",
+        "Redis",
+        "MySQL",
+        "DB2",
+        "SQL",
+        "AWS Glue",
+        "PySpark",
+        "Amazon Athena",
+        "Apache Iceberg",
+        "Lake Formation"
+      ]
+    },
+    {
+      "group": "Cloud and delivery",
+      "items": [
+        "AWS (RDS, S3, Glue, Athena, Lambda, EventBridge, CloudWatch, IAM, VPC, CloudFront, ElastiCache)",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "ArgoCD",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "group": "Quality and security",
+      "items": [
+        "Maven",
+        "JUnit",
+        "Mockito",
+        "JaCoCo",
+        "SonarQube",
+        "CodeQL",
+        "GitHub Advanced Security",
+        "Wiz",
+        "Dependabot",
+        "Trivy",
+        "Playwright"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "Grafana",
+        "Loki",
+        "Prometheus",
+        "CloudWatch",
+        "alerting as code"
+      ]
+    },
+    {
+      "group": "AI-assisted engineering",
+      "items": [
+        "GitHub Copilot (custom agents, skills, instructions)",
+        "MCP servers in Python",
+        "LangGraph",
+        "local LLMs with Ollama",
+        "Jira and Confluence automation"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "Angular",
+        "TypeScript",
+        "Figma design-to-code with agents",
+        "Playwright browser tests"
+      ]
+    },
+    {
+      "group": "Scripting and tools",
+      "items": [
+        "Python",
+        "FastAPI",
+        "PowerShell",
+        "Bash",
+        "Git",
+        "GitHub",
+        "Jira",
+        "Confluence",
+        "Mermaid"
+      ]
+    }
+  ],
+
+  "writing": {
+    "lead": "I am setting up a blog at [blogs.shrikrishnan.me](https://blogs.shrikrishnan.me). It will cover what I work with day to day, written from real projects rather than rewritten documentation. First topics:",
+    "topics": [
+      "Moving a Spring Jersey service to Quarkus: what changed and what the numbers were",
+      "Reusable GitHub Actions workflows for a fleet of services",
+      "Writing Copilot agents and skills that do real work, from agent files to Python MCP servers",
+      "Building Angular front ends with agents: Figma to component to Playwright test",
+      "Flyway migrations in CI: naming rules and the out-of-order trap",
+      "Terraform for AWS Glue, Athena and the pieces around them"
+    ],
+    "outro": "Until then, code is on [GitHub](https://github.com/shrikrishnan)."
+  },
+
+  "education": [
+    {
+      "title": "Scaler Academy, 2025.",
+      "text": "Software development, high-level and low-level design, data structures and algorithms.",
+      "org": "Scaler Academy",
+      "schemaType": "EducationalOrganization"
+    },
+    {
+      "title": "SASTRA University, 2019.",
+      "text": "B.Tech in Computer Science Engineering.",
+      "org": "SASTRA University",
+      "schemaType": "CollegeOrUniversity"
+    }
+  ],
+
+  "contact": {
+    "intro": "Based in Chennai, India. Email is the quickest way to reach me.",
+    "elsewhere": ["linkedin", "github", "leetcode"]
+  },
+
+  "knowsAbout": [
+    "Java",
+    "Quarkus",
+    "Spring Boot",
+    "Microservices",
+    "REST APIs",
+    "OAuth 2.0",
+    "OpenID Connect",
+    "PostgreSQL",
+    "Flyway",
+    "Apache Kafka",
+    "AWS",
+    "AWS Glue",
+    "PySpark",
+    "Apache Iceberg",
+    "Terraform",
+    "Docker",
+    "Kubernetes",
+    "ArgoCD",
+    "GitHub Actions",
+    "CI/CD",
+    "SonarQube",
+    "Playwright",
+    "Grafana",
+    "Loki",
+    "Angular",
+    "TypeScript",
+    "Python",
+    "GitHub Copilot",
+    "AI agents",
+    "Model Context Protocol",
+    "LangGraph"
+  ],
+
+  "profiles": {
+    "title": "Profiles and links | Shrikrishnan Balakrishnan",
+    "description": "Where to find Shrikrishnan Balakrishnan, a Java developer in Chennai: LinkedIn, GitHub, LeetCode, HackerRank, blog and other profiles.",
+    "shareDescription": "Social, coding and learning profiles of Shrikrishnan Balakrishnan.",
+    "heading": "Profiles and links",
+    "lede": "Where I am online. LinkedIn and GitHub are the most up to date.",
+    "groups": [
+      {
+        "id": "social",
+        "title": "Social",
+        "links": [
+          {
+            "name": "LinkedIn",
+            "note": "Professional network",
+            "url": "https://www.linkedin.com/in/shrikrishnanbalakrishnan/",
+            "me": true
+          },
+          {
+            "name": "GitHub",
+            "note": "Code and projects",
+            "url": "https://github.com/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "X (Twitter)",
+            "note": "Tech updates",
+            "url": "https://x.com/b_shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "YouTube",
+            "note": "Videos and tutorials",
+            "url": "https://www.youtube.com/channel/UCjWvn-MNug62N6HzgQlM9QQ",
+            "me": true
+          },
+          {
+            "name": "Instagram",
+            "note": "Personal updates",
+            "url": "https://www.instagram.com/shrikrishnan.balakrishnan",
+            "me": true
+          },
+          {
+            "name": "Facebook",
+            "note": "Social network",
+            "url": "https://www.facebook.com/shrikrishnan.balakrishnan",
+            "me": true
+          },
+          {
+            "name": "WhatsApp",
+            "note": "Direct message",
+            "url": "https://wa.me/917418144913"
+          },
+          {
+            "name": "Google Maps",
+            "note": "Location",
+            "url": "https://maps.app.goo.gl/yBbXTp5AHPwSxf2FA"
+          }
+        ]
+      },
+      {
+        "id": "coding",
+        "title": "Coding platforms",
+        "links": [
+          {
+            "name": "LeetCode",
+            "note": "DSA problems",
+            "url": "https://leetcode.com/u/shrikrishnan_balakrishnan/",
+            "me": true
+          },
+          {
+            "name": "HackerRank",
+            "note": "Coding challenges",
+            "url": "https://www.hackerrank.com/profile/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "Codeforces",
+            "note": "Competitive programming",
+            "url": "https://codeforces.com/profile/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "CodeChef",
+            "note": "Contests",
+            "url": "https://www.codechef.com/users/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "HackerEarth",
+            "note": "Contests and tutorials",
+            "url": "https://www.hackerearth.com/@shrikrishnan/",
+            "me": true
+          },
+          {
+            "name": "Kaggle",
+            "note": "Data science",
+            "url": "https://www.kaggle.com/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "InterviewBit",
+            "note": "Interview prep",
+            "url": "https://www.interviewbit.com/profile/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "GeeksforGeeks",
+            "note": "Tutorials and articles",
+            "url": "https://www.geeksforgeeks.org/profile/shrikrishnan",
+            "me": true
+          }
+        ]
+      },
+      {
+        "id": "learning",
+        "title": "Writing and learning",
+        "links": [
+          {
+            "name": "Blog",
+            "note": "Launching soon",
+            "url": "https://blogs.shrikrishnan.me"
+          },
+          {
+            "name": "Dev.to",
+            "note": "Tech articles",
+            "url": "https://dev.to/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "Medium",
+            "note": "Longer articles",
+            "url": "https://medium.com/@b.shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "freeCodeCamp",
+            "note": "Learning to code",
+            "url": "https://www.freecodecamp.org/shrikrishnan",
+            "me": true
+          },
+          {
+            "name": "Coursera",
+            "note": "Online courses",
+            "url": "https://www.coursera.org/learner/shrikrishnan-balakrishnan",
+            "me": true
+          },
+          {
+            "name": "Scaler Academy",
+            "note": "Software engineering",
+            "url": "https://www.scaler.com/academy/profile/81878a7aa200",
+            "me": true
+          },
+          {
+            "name": "GUVI",
+            "note": "Coding bootcamp",
+            "url": "https://www.guvi.in/bshrikrishnan96",
+            "me": true
+          },
+          {
+            "name": "Google Developer",
+            "note": "Developer profile",
+            "url": "https://g.dev/shrikrishnan",
+            "me": true
+          }
+        ]
+      }
+    ]
+  }
+}

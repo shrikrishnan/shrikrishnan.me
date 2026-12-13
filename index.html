@@ -1,130 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
+  <!-- Generated from data/profile.json by scripts/build.mjs. Edit the JSON or templates/index.html, not this file. -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Java Developer | Backend Developer | Spring Boot | Quarkus |  Microservices Expert - Shrikrishnan</title>
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Senior Java Developer with 6+ years of experience in Quarkus,Spring Boot, microservices, AWS, and backend development. Specialized in REST APIs, microservices architecture, and cloud solutions.">
-  <meta name="keywords" content="Java Developer, Backend Developer, Spring Boot, AWS, Microservices, REST API, Chennai, Java Backend Engineer,Quarkus Developer, Cloud Solutions, Software Engineer, Senior Developer, Java Microservices, Cloud Developer">
+  <title>Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai</title>
+
+  <meta name="description" content="Shrikrishnan Balakrishnan is a senior Java backend developer in Chennai. 6+ years building and running backend services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.">
   <meta name="author" content="Shrikrishnan Balakrishnan">
-  
-  <!-- Google Search Console Verification (get from Google) -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
   <meta name="google-site-verification" content="2bmmRzNVXngbQhUSY9ne6aHtNynAoP-0jqNMYRoD-Rw">
-  
-  <!-- Open Graph (Social Media) -->
-  <meta property="og:title" content="Shrikrishnan Balakrishnan – Senior Software Development Engineer">
-  <meta property="og:description" content="Senior Software Development Engineer with expertise in Java, Spring Boot,Quarkus and cloud technologies.">
-  <meta property="og:image" content="./resource/og-image.png">
-  <meta property="og:url" content="https://shrikrishnan.me">
-  
-  <!-- Twitter Card -->
+  <link rel="canonical" href="https://shrikrishnan.me/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Shrikrishnan Balakrishnan">
+  <meta property="og:title" content="Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai">
+  <meta property="og:description" content="Java backend developer who owns services end to end: Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.">
+  <meta property="og:url" content="https://shrikrishnan.me/">
+  <meta property="og:image" content="https://shrikrishnan.me/resource/og-image.png">
+  <meta property="og:image:alt" content="Shrikrishnan Balakrishnan, senior Java backend developer">
+  <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shrikrishnan Balakrishnan - Java Developer">
-  <meta name="twitter:description" content="Senior Java Developer | Spring Boot | Microservices | AWS | 6+ years experience">
-  <meta name="twitter:image" content="./resource/og-image.png">
-  
-  <!-- Additional SEO Meta Tags -->
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  <meta name="revisit-after" content="30 days">
-  <meta name="rating" content="general">
-  
-  <!-- Favicon -->
+  <meta name="twitter:title" content="Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai">
+  <meta name="twitter:description" content="Java backend developer who owns services end to end: Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.">
+  <meta name="twitter:image" content="https://shrikrishnan.me/resource/og-image.png">
+
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="48x48" href="./resource/favicon-48.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./resource/shri-32-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./resource/shri-16-16.png">
-  <link rel="shortcut icon" href="./resource/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="./resource/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  
-  <!-- Structured Data - Person Schema for AI Agents -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Shrikrishnan Balakrishnan",
-    "url": "https://shrikrishnan.me",
-    "image": "https://shrikrishnan.me/resource/og-image.png",
-    "jobTitle": "Senior Software Development Engineer",
-    "description": "Senior Java Developer with 6+ years of experience in Spring Boot, Quarkus, microservices, AWS, and backend development",
-    "email": "b.shrikrishnan@gmail.com",
-    "telephone": "+91-7418144913",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Chennai",
-      "addressCountry": "India"
-    },
-    "knowsAbout": [
-      "Java",
-      "Spring Boot",
-      "Quarkus",
-      "Microservices",
-      "AWS",
-      "Docker",
-      "Kubernetes",
-      "PostgreSQL",
-      "REST APIs",
-      "CI/CD",
-      "Cloud Architecture",
-      "Backend Development"
-    ],
-    "sameAs": [
-      "https://www.linkedin.com/in/shrikrishnanbalakrishnan/",
-      "https://github.com/Shrikrishnan",
-      "https://leetcode.com/u/shrikrishnan_balakrishnan/"
-    ]
-  }
+
+  <script>
+    // Runs before first paint so the page does not flash the wrong theme.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
   </script>
-  
-  <!-- Organization Schema -->
+  <link rel="stylesheet" href="style.css?v=37165602" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Shrikrishnan Balakrishnan",
-    "url": "https://shrikrishnan.me",
-    "description": "Portfolio and professional profile of Shrikrishnan Balakrishnan, Senior Java Developer",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "Professional Inquiry",
-      "email": "b.shrikrishnan@gmail.com",
-      "telephone": "+91-7418144913"
-    }
-  }
-  </script>
-  
-  <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://shrikrishnan.me"
+        "@type": "WebSite",
+        "@id": "https://shrikrishnan.me/#website",
+        "url": "https://shrikrishnan.me/",
+        "name": "Shrikrishnan Balakrishnan",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://shrikrishnan.me/#person"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Skills",
-        "item": "https://shrikrishnan.me/#skills"
+        "@type": "ProfilePage",
+        "@id": "https://shrikrishnan.me/#profile",
+        "url": "https://shrikrishnan.me/",
+        "name": "Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai",
+        "isPartOf": {
+          "@id": "https://shrikrishnan.me/#website"
+        },
+        "mainEntity": {
+          "@id": "https://shrikrishnan.me/#person"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Experience",
-        "item": "https://shrikrishnan.me/#experience"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Contact",
-        "item": "https://shrikrishnan.me/#contact"
+        "@type": "Person",
+        "@id": "https://shrikrishnan.me/#person",
+        "name": "Shrikrishnan Balakrishnan",
+        "url": "https://shrikrishnan.me/",
+        "image": "https://shrikrishnan.me/resource/og-image.png",
+        "jobTitle": "Senior Software Development Engineer",
+        "description": "Senior Java backend developer with 6+ years of experience building and running services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+        "email": "b.shrikrishnan@gmail.com",
+        "telephone": "+91-7418144913",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "BMW Techworks India Pvt Ltd"
+        },
+        "alumniOf": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "Scaler Academy"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "SASTRA University"
+          }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": [
+          "Java",
+          "Quarkus",
+          "Spring Boot",
+          "Microservices",
+          "REST APIs",
+          "OAuth 2.0",
+          "OpenID Connect",
+          "PostgreSQL",
+          "Flyway",
+          "Apache Kafka",
+          "AWS",
+          "AWS Glue",
+          "PySpark",
+          "Apache Iceberg",
+          "Terraform",
+          "Docker",
+          "Kubernetes",
+          "ArgoCD",
+          "GitHub Actions",
+          "CI/CD",
+          "SonarQube",
+          "Playwright",
+          "Grafana",
+          "Loki",
+          "Angular",
+          "TypeScript",
+          "Python",
+          "GitHub Copilot",
+          "AI agents",
+          "Model Context Protocol",
+          "LangGraph"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/shrikrishnanbalakrishnan/",
+          "https://github.com/shrikrishnan",
+          "https://leetcode.com/u/shrikrishnan_balakrishnan/"
+        ]
       }
     ]
   }
@@ -132,184 +146,187 @@
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Particle Background -->
-  <canvas class="particles-bg"></canvas>
-
-<header>
-  <div class="header-container">
-    <!-- Left Section -->
-    <div class="header-left">
-      <h1 class="typewriter">Shrikrishnan Balakrishnan</h1>
-      <p><strong>Senior Software Development Engineer</strong></p>
-      <p><strong>Java Developer | Spring Boot | Microservices Expert</strong></p>
-      <p><strong>Total Experience:</strong> <span id="experience-timer">loading...</span></p>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Shrikrishnan B.</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark</button>
     </div>
+  </header>
 
-    <!-- Right Section -->
-    <div class="header-right">
-      <!-- Resume Button -->
-      <a class="button" id="resume-download" href="./resource/shrikrishnan_6y_9m_backend_developer.pdf" target="_blank">
-        📄 Download Resume
-      </a>
+  <main id="main">
+    <div class="wrap">
 
-      <!-- Blogs Link -->
-      <a class="button" href="https://blogs.shrikrishnan.me" target="_blank">
-        📚 Blogs
-      </a>
+      <section class="hero has-portrait" id="top">
+        <img class="portrait" src="./resource/portrait.jpg" width="160" height="160" alt="Shrikrishnan Balakrishnan" fetchpriority="high">
+        <div class="hero-text">
+          <h1>Shrikrishnan Balakrishnan</h1>
+          <p class="role">Senior Java backend developer, Chennai</p>
+          <p class="lede">I own backend services end to end: Java on Quarkus and Spring Boot, the AWS infrastructure under them in Terraform, and the pipelines, security gates and AI agents that ship them. When a feature needs a front end, I build that in Angular too, with AI agents doing the repetitive parts: Figma designs to components, and Playwright tests.</p>
+          <ul class="actions">
+            <li><a class="primary" href="./resource/shrikrishnan_6y_9m_backend_developer.pdf" download="Shrikrishnan_Balakrishnan_Resume.pdf">Download resume (PDF)</a></li>
+            <li><a href="mailto:b.shrikrishnan@gmail.com">b.shrikrishnan@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/" rel="me noopener" target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/shrikrishnan" rel="me noopener" target="_blank">GitHub</a></li>
+          </ul>
+          <p class="facts">
+            <span id="experience-timer" data-periods="[{&quot;start&quot;:&quot;2025-07-28&quot;,&quot;end&quot;:null},{&quot;start&quot;:&quot;2025-06-06&quot;,&quot;end&quot;:&quot;2025-07-25&quot;},{&quot;start&quot;:&quot;2023-08-16&quot;,&quot;end&quot;:&quot;2025-05-22&quot;},{&quot;start&quot;:&quot;2019-09-09&quot;,&quot;end&quot;:&quot;2023-06-29&quot;}]">6+ years</span> of experience · Currently at BMW Techworks India
+          </p>
+        </div>
+      </section>
 
-      <!-- Dark Mode Toggle -->
-      <button class="dark-toggle" id="darkToggle">🌙</button>
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="body">
+          <p>
+            I am a Java backend developer with six-plus years of experience: REST APIs, microservices, data pipelines and the cloud infrastructure underneath them. Since 2025 I have been at BMW Techworks India, where I design, build, deploy and monitor services with Quarkus, PostgreSQL, Flyway, AWS and Terraform, plus Angular for the front end when needed.
+          </p>
+          <p>
+            A growing part of the job is making delivery faster and safer. That means shared GitHub Actions workflows, code quality and security gates, and AI agents (GitHub Copilot custom agents, skills and Python-based MCP servers) that take over repetitive work, on the front end as well as the back end. If you are hiring for Java backend work, or want to talk about developer tooling, email me.
+          </p>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div class="body">
+
+          <article class="job">
+            <h3>Senior Software Development Engineer, BMW Techworks India Pvt Ltd</h3>
+            <p class="meta">Jul 2025 to present</p>
+            <ul>
+              <li>Build and run cloud-native full-stack applications with Java, Quarkus, Spring Boot, Angular, TypeScript, PostgreSQL and AWS.</li>
+              <li>Migrated a legacy Spring Jersey platform to Quarkus. Startup time improved by more than 80%, with lower memory use and higher throughput.</li>
+              <li>Provisioned the AWS setup with Terraform: RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, ElastiCache and S3.</li>
+              <li>Wrote reusable GitHub Actions workflows for build, test, SonarQube, security scanning, Docker images and deployments. Release effort dropped by about 90%.</li>
+              <li>Built 8+ AI developer agents on GitHub Copilot (agent files, skills, MCP servers) for Jira-to-pull-request and repository automation, and use agents on the Angular front end for Figma-to-component work and Playwright tests.</li>
+            </ul>
+            <p class="stack">Java, Quarkus, Spring Boot, Angular, TypeScript, Python, PostgreSQL, Flyway, AWS, Terraform, Docker, Kubernetes, ArgoCD, GitHub Actions, SonarQube, CodeQL, Wiz, Playwright, Grafana, Loki, OAuth2/OIDC, GitHub Copilot, MCP</p>
+          </article>
+
+          <article class="job">
+            <h3>Module Leader, Aspire Systems</h3>
+            <p class="meta">Jun 2025 to Jul 2025</p>
+            <ul>
+              <li>Built microservices with Spring Boot, registered with Eureka for service discovery.</li>
+              <li>Built a key microservice for the With app (Spring Boot and Angular), improving performance by 30%.</li>
+              <li>Designed a secure API Gateway that cut response times by 25%.</li>
+              <li>Deployed to AWS (EC2, RDS, S3) at 99.9% uptime, supporting 10,000+ concurrent users.</li>
+              <li>Delivered 10+ REST APIs and led an 8-member team. Test coverage was 85% with JUnit and Mockito.</li>
+            </ul>
+            <p class="stack">Java, Spring Boot, Spring Cloud, Eureka, JPA, Hibernate, PostgreSQL, Angular, AWS, Grafana, Trivy</p>
+          </article>
+
+          <article class="job">
+            <h3>Senior Software Engineer, Hapag-Lloyd AG</h3>
+            <p class="meta">Aug 2023 to May 2025</p>
+            <ul>
+              <li>Moved the vessel scheduling process to microservices, improving scalability and cutting operating cost by 40%.</li>
+              <li>Built a Kafka pipeline that migrated 578 million records from DB2 to PostgreSQL with zero downtime.</li>
+              <li>Designed the Operation Vessel Schedule REST APIs with real-time data sync and Grafana observability.</li>
+              <li>Automated the OVS integration with Maersk, reducing manual effort by 80%.</li>
+              <li>Cut latency by 60% and improved maintainability by 30% with modular, SOLID-based design.</li>
+            </ul>
+            <p class="stack">Java, Spring Boot, JPA, EclipseLink, Querydsl, Kafka, PostgreSQL, DB2, Apache FreeMarker, Grafana</p>
+          </article>
+
+          <article class="job">
+            <h3>Senior Analyst, Wipro</h3>
+            <p class="meta">Sep 2019 to Jun 2023</p>
+            <ul>
+              <li>Led development of enterprise applications in Core Java, JEE, Spring Boot and JPA.</li>
+              <li>Optimised existing services, cutting operational cost by 50%.</li>
+              <li>Reduced critical bugs in 401(k) plan modules by 95%.</li>
+              <li>Automated web testing, bringing regression time down from 8 hours to 2.</li>
+              <li>Mentored a three-person team on microservices and clean code.</li>
+            </ul>
+            <p class="stack">Core Java, JEE, Spring Boot, JPA, REST, SQL, Maven, JUnit, Mockito</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div class="body">
+          <dl class="skills">
+            <div><dt>Backend</dt><dd>Java 21, Quarkus (REST, Hibernate and Panache, SmallRye), Spring Boot, Spring Cloud, Hibernate, JPA, EclipseLink, Querydsl, microservices, Apache Kafka</dd></div>
+            <div><dt>APIs and security</dt><dd>REST, OpenAPI and Swagger, OAuth2 and OpenID Connect, JWT, API Gateway</dd></div>
+            <div><dt>Data</dt><dd>PostgreSQL, Flyway, Redis, MySQL, DB2, SQL, AWS Glue, PySpark, Amazon Athena, Apache Iceberg, Lake Formation</dd></div>
+            <div><dt>Cloud and delivery</dt><dd>AWS (RDS, S3, Glue, Athena, Lambda, EventBridge, CloudWatch, IAM, VPC, CloudFront, ElastiCache), Terraform, Docker, Kubernetes, ArgoCD, GitHub Actions</dd></div>
+            <div><dt>Quality and security</dt><dd>Maven, JUnit, Mockito, JaCoCo, SonarQube, CodeQL, GitHub Advanced Security, Wiz, Dependabot, Trivy, Playwright</dd></div>
+            <div><dt>Observability</dt><dd>Grafana, Loki, Prometheus, CloudWatch, alerting as code</dd></div>
+            <div><dt>AI-assisted engineering</dt><dd>GitHub Copilot (custom agents, skills, instructions), MCP servers in Python, LangGraph, local LLMs with Ollama, Jira and Confluence automation</dd></div>
+            <div><dt>Frontend</dt><dd>Angular, TypeScript, Figma design-to-code with agents, Playwright browser tests</dd></div>
+            <div><dt>Scripting and tools</dt><dd>Python, FastAPI, PowerShell, Bash, Git, GitHub, Jira, Confluence, Mermaid</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        <div class="body">
+          <p>I am setting up a blog at <a href="https://blogs.shrikrishnan.me" target="_blank" rel="noopener">blogs.shrikrishnan.me</a>. It will cover what I work with day to day, written from real projects rather than rewritten documentation. First topics:</p>
+          <ul class="plain">
+            <li>Moving a Spring Jersey service to Quarkus: what changed and what the numbers were</li>
+            <li>Reusable GitHub Actions workflows for a fleet of services</li>
+            <li>Writing Copilot agents and skills that do real work, from agent files to Python MCP servers</li>
+            <li>Building Angular front ends with agents: Figma to component to Playwright test</li>
+            <li>Flyway migrations in CI: naming rules and the out-of-order trap</li>
+            <li>Terraform for AWS Glue, Athena and the pieces around them</li>
+          </ul>
+          <p>Until then, code is on <a href="https://github.com/shrikrishnan" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="body">
+          <ul class="plain">
+            <li><strong>Scaler Academy, 2025.</strong> Software development, high-level and low-level design, data structures and algorithms.</li>
+            <li><strong>SASTRA University, 2019.</strong> B.Tech in Computer Science Engineering.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="body">
+          <p>Based in Chennai, India. Email is the quickest way to reach me.</p>
+          <ul class="plain">
+            <li>Email: <a href="mailto:b.shrikrishnan@gmail.com">b.shrikrishnan@gmail.com</a></li>
+            <li>Phone and WhatsApp: <a href="tel:+917418144913">+91 74181 44913</a></li>
+            <li>
+              Elsewhere:
+              <a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/" rel="me noopener" target="_blank">LinkedIn</a>,
+              <a href="https://github.com/shrikrishnan" rel="me noopener" target="_blank">GitHub</a>,
+              <a href="https://leetcode.com/u/shrikrishnan_balakrishnan/" rel="me noopener" target="_blank">LeetCode</a>,
+              <a href="./profiles/">all profiles</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
     </div>
-  </div>
-</header>
+  </main>
 
-
-  <!-- CONTACT -->
-  <div class="section hidden" id="contact">
-    <h2 class="section-title">📬 Contact Me</h2>
-    <div class="contact-info">
-      <p class="contact-item"><strong>📍 Location:</strong> Chennai, India</p>
-      <p class="contact-item"><strong>✉️ Email:</strong>
-        <a href="mailto:b.shrikrishnan@gmail.com" target="_blank">b.shrikrishnan@gmail.com</a>
-      </p>
-      <p class="contact-item"><strong>📞 Phone:</strong>
-        <a href="tel:+91-7418144913" target="_blank">+91-7418144913</a>
-      </p>
-      <p class="contact-item"><strong>💬 WhatsApp:</strong>
-        <a href="https://wa.me/917418144913" target="_blank">+91-7418144913</a>
-      </p>
-      <p class="contact-item"><strong>🌐 Quick Links:</strong><br>
-        <a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/" target="_blank">🔗 LinkedIn</a> |
-        <a href="https://github.com/shrikrishnan" target="_blank">💻 GitHub</a> |
-        <a href="https://leetcode.com/u/shrikrishnan_balakrishnan/" target="_blank">🧩 LeetCode</a> |
-        <a href="./profiles/" target="_blank">📎 All Profiles</a>
-      </p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="current-year">2026</span> Shrikrishnan Balakrishnan</p>
     </div>
-  </div>
-
-  <!-- SKILLS -->
-  <div class="section hidden" id="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li><strong>Languages:</strong> Java, Bash/Shell, SQL, TypeScript</li>
-      <li><strong>Frameworks & Libraries:</strong> Spring Boot, Quarkus, Spring Jersey, Spring Cloud, Hibernate, JPA, EclipseLink, Querydsl, Angular</li>
-      <li><strong>Cloud & DevOps:</strong> AWS (EC2, RDS, S3, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, ElastiCache), Terraform, Docker, Kubernetes, ArgoCD, CI/CD, GitHub Actions</li>
-      <li><strong>Databases:</strong> PostgreSQL, MySQL, DB2</li>
-      <li><strong>Message & Data Streaming:</strong> Kafka</li>
-      <li><strong>Monitoring & Security:</strong> Grafana, Prometheus, Trivy, SonarQube, GitHub Advanced Security, CodeQL, Wiz</li>
-      <li><strong>Testing & Build Tools:</strong> JUnit, Mockito, Maven</li>
-      <li><strong>Version Control & Tools:</strong> Git, GitHub, GitHub Copilot, Bitbucket, JIRA, Apache FreeMarker</li>
-      <li><strong>Automation & AI:</strong> AI Agents, Developer Portal Enablement, GitHub Workflow Automation</li>
-      <li><strong>Architecture Patterns:</strong> Microservices, REST APIs, API Gateway, Service Discovery (Eureka)</li>
-    </ul>
-  </div>
-
-  <!-- EXPERIENCE -->
-  <div class="section hidden" id="experience">
-    <h2>Professional Experience</h2>
-
-    <h3>Senior Software Development Engineer – BMW Techworks India Pvt Ltd</h3>
-    <p><em>28-Jul-2025 – Present</em></p>
-    <ul>
-      <li>Developed cloud-native full-stack enterprise applications using Java, Quarkus, Spring Boot, Angular, TypeScript, PostgreSQL, and AWS.</li>
-      <li>Modernized a legacy platform by migrating Spring Jersey to Quarkus, improving startup time by 80%+, reducing memory usage, and increasing application throughput.</li>
-      <li>Designed and developed 4+ production microservices following SOLID principles and clean architecture.</li>
-      <li>Built reusable Angular components and implemented end-to-end features across frontend and backend.</li>
-      <li>Provisioned complete AWS infrastructure using Terraform, including RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, Redis (ElastiCache), and S3, enabling repeatable Infrastructure as Code deployments.</li>
-      <li>Developed reusable GitHub Actions workflows for CI/CD, automating build, test, SonarQube, security scanning, Docker image creation, and deployments, reducing release effort by 90%.</li>
-      <li>Built AWS Glue ETL pipelines integrating BMW Data Portal with Amazon Athena for automated data migration and transformation.</li>
-      <li>Served as Code Quality Champion, resolving 100+ security findings across GitHub Advanced Security, CodeQL, SonarQube, Wiz, application code, infrastructure, and CI/CD pipelines.</li>
-      <li>Developed 8+ AI-powered developer agents that automate engineering workflows, including Jira-to-Pull Request generation, repository automation, and developer productivity tasks.</li>
-      <li>Built an automated repository governance solution for stale branch detection and stakeholder notifications across multiple repositories.</li>
-      <li>Designed and launched a centralized Developer Portal for onboarding, architecture documentation, KT videos, engineering standards, and reusable development resources.</li>
-      <li><strong>Tech Stack:</strong> Java • Quarkus • Spring Boot • Angular • TypeScript • PostgreSQL • AWS (RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, S3, ElastiCache) • Terraform • GitHub • GitHub Actions • Docker • Kubernetes • ArgoCD • SonarQube • GitHub Advanced Security • CodeQL • Grafana • AI Agents • GitHubCopilot</li>
-    </ul>
-    <h3>Module Leader – Aspire Systems</h3>
-    <p><em>06-Jun-2025 – 25-Jul-2025</em></p>
-    <ul>
-      <li>Developed microservices using Spring Boot, registered with Eureka for dynamic service discovery.</li>
-      <li>Built a key microservice for the With app using Spring Boot (backend) and Angular (frontend), improving
-        performance by 30%.</li>
-      <li>Designed a secure API Gateway, reducing response times by 25% and improving request routing efficiency.</li>
-      <li>Deployed architecture to AWS (EC2, RDS, S3), maintaining 99.9% uptime and supporting 10,000+ concurrent users.
-      </li>
-      <li>Delivered 10+ REST APIs with high availability and robust validation.</li>
-      <li>Led an 8-member team, ensuring on-time delivery of scalable, maintainable microservices.</li>
-      <li>Implemented CI/CD pipelines, automated testing with JUnit/Mockito (85% coverage), and utilized monitoring
-        tools like Grafana and Trivy.</li>
-      <li><strong>Tech Stack:</strong> Java, J2EE, Spring Boot, JPA, Hibernate, PostgreSQL, REST APIs, Angular, AWS,
-        Eureka, Spring Cloud, Grafana, Trivy, Bash, JUnit, Mockito, Maven</li>
-    </ul>
-
-    <h3>Senior Software Engineer – Hapag-Lloyd AG </h3>
-    <p><em>16-Aug-2023 – 22-May-2025</em></p>
-    <ul>
-      <li>Re-engineered the scheduling process by transitioning to a microservices architecture, improving scalability
-        and reducing operational costs by 40%.</li>
-      <li>Engineered high-performance systems using Java, Spring Boot, and JPA, enhancing maintainability by 30% and
-        cutting latency by 60%.</li>
-      <li>Designed and deployed REST APIs for the Operation Vessel Schedule with real-time data sync and high-volume
-        observability via Grafana.</li>
-      <li>Developed automated OVS integration with Maersk, reducing manual effort by 80% and operations cost by 90%
-        while boosting efficiency by 90%.</li>
-      <li>Built a Kafka-based data pipeline that migrated 578 million records from DB2 to PostgreSQL with zero downtime
-        and data consistency.</li>
-      <li>Applied SOLID principles and modular architecture, reducing TPS and QPS load across microservices.</li>
-      <li><strong>Tech Stack:</strong> Java, J2EE, Spring Boot, JPA, EclipseLink, Querydsl, Kafka, PostgreSQL, DB2,
-        RESTful API, Apache FreeMarker, Grafana, Trivy, Bash, JUnit, Mockito, Maven</li>
-    </ul>
-
-    <h3>Senior Analyst – Wipro </h3>
-    <p><em>09-Sep-2019 – 29-Jun-2023</em></p>
-    <ul>
-      <li>Led the development of enterprise applications using Core Java, JEE, Spring Boot, and JPA, aligning with
-        client requirements and delivering production-ready solutions.</li>
-      <li>Optimized existing services for better performance and scalability, achieving a 50% reduction in operational
-        costs through system-level improvements.</li>
-      <li>Maintained and debugged core modules of multiple web apps; achieved a 95% reduction in critical bugs for
-        401(k) plan components.</li>
-      <li>Facilitated daily scrums, sprint planning, and stakeholder meetings, improving team productivity and alignment
-        by 15%.</li>
-      <li>Mentored a 3-person team on microservices architecture, promoting clean code and knowledge sharing.</li>
-      <li>Automated web testing workflows, reducing regression testing time from 8 hours to 2 hours.</li>
-      <li>Converted storyboard requirements into clean, maintainable Java code, speeding up development cycles and
-        improving software reliability.</li>
-      <li><strong>Tech Stack:</strong> Core Java, JEE, Spring Boot, JPA, RESTful APIs, SQL, Maven, JUnit, Mockito</li>
-    </ul>
-  </div>
-
-  <!-- EDUCATION -->
-  <div class="section hidden" id="education">
-    <h2>Education</h2>
-    <ul>
-      <li><strong>Scaler Academy (2025):</strong> Software Development, HLD, LLD, DSA</li>
-      <li><strong>SASTRA University (2019):</strong> B.Tech in Computer Science Engineering</li>
-    </ul>
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; <span id="current-year"></span> Shrikrishnan Balakrishnan. All rights reserved.</p>
-    <p>
-      Last updated: <span id="last-updated-date">loading...</span>
-      (<span id="last-updated-ago">loading...</span>)
-    </p>
-    <p>
-      <a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/Shrikrishnan" target="_blank">GitHub</a> |
-      <a href="https://leetcode.com/u/shrikrishnan_balakrishnan/" target="_blank">LeetCode</a> |
-      <a href="https://shrikrishnan.me/" target="_blank">Portfolio</a> |
-      <a href="https://linktr.ee/shrikrishnan" target="_blank">Linktree</a>
-    </p>
-    <p>Made with ❤️ by Shrikrishnan</p>
   </footer>
 
-  <!-- JS -->
-  <script src="main.js?v=20260802"></script>
-  <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-  </script>
+  <script src="main.js?v=4fd88ae3" defer></script>
 </body>
 
 </html>

@@ -4,27 +4,41 @@
 - https://shrikrishnan.me
 
 ## 📄 Overview
-Modern, responsive portfolio highlighting backend expertise, experience, and contact links. Includes dark mode and downloadable resume.
+Single-page portfolio: about, experience, skills, writing and contact. Light/dark theme follows the system setting, and the resume is a download link.
 
 ## 🛠️ Tech Stack
-- HTML5, CSS3, Vanilla JS
+- Plain HTML5, CSS3, vanilla JS, no framework. Content lives in `data/profile.json` and a small Node script (no dependencies) renders it to static HTML, so everything is in the served page for search engines and AI crawlers.
+- System font stacks (no external font requests).
 - Assets: resume PDF, favicons, OG image in `resource/`
 
+## ✏️ Changing content
+1. Edit `data/profile.json` (name, role, experience, skills, writing topics, profile links) or the page layout in `templates/`.
+2. Run `npm run build` (same as `node scripts/build.mjs`). It rewrites `index.html` and `profiles/index.html`, the JSON-LD, and the cache-busting versions of `style.css` and `main.js`.
+3. Commit the JSON and the generated HTML together. `npm run check` fails if the generated files are out of date.
+
+In text fields, `[label](https://example.com)` becomes a link.
+
 ## 📁 Structure
-- `index.html` — main page and SEO/OG/favicons
+- `data/profile.json` — all page content (single source of truth)
+- `templates/` — page layouts with `{{placeholders}}`
+- `scripts/build.mjs` — renders the templates from the JSON
+- `index.html`, `profiles/index.html` — generated, do not edit by hand
 - `style.css` — styling (light/dark, layout)
-- `main.js` — interactivity (toggles, animations)
-- `resource/` — resumes, icons, images
+- `main.js` — theme toggle and experience counter (shared with `profiles/`)
+- `404.html` — not-found page (served by GitHub Pages)
+- `favicon.ico` — root favicon for crawlers
+- `resource/` — resumes, favicons, portrait, Open Graph image (`og-image.png`, 1200x630)
 
 ## ▶️ Getting Started
 ```sh
 git clone https://github.com/shrikrishnan/shrikrishnan.me.git
 cd shrikrishnan.me
-open index.html   # or serve with any static server
+npm run build                      # regenerate the pages (Node 18+)
+python -m http.server 8088         # or any static server, then open http://localhost:8088
 ```
 
 ## 🚀 Deployment
-Static site ready for GitHub Pages or any static host. Point `https://shrikrishnan.me` to the deployed output.
+Static site for GitHub Pages: the generated HTML is committed, so no build runs on the server. Point `https://shrikrishnan.me` to the deployed output.
 
 ## 📝 License
 MIT (if applicable). Created by Shrikrishnan Balakrishnan.

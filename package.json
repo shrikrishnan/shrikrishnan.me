@@ -1,0 +1,9 @@
+{
+  "name": "shrikrishnan.me",
+  "private": true,
+  "description": "Static portfolio. Content lives in data/profile.json and is rendered to HTML by scripts/build.mjs.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  }
+}
