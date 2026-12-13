@@ -160,6 +160,9 @@ function renderIndex(now) {
     experienceYears: `${totalYears(experience, now)}+ years`,
     employerShort: esc(person.employerShort),
     about: about.map((paragraph) => `<p>\n  ${inline(paragraph)}\n</p>`).join('\n'),
+    highlights: data.highlights
+      .map((item) => `<li><strong>${esc(item.value)}</strong><span>${inline(item.label)}</span></li>`)
+      .join('\n'),
     experience: jobs,
     skills: skills.map((row) => `<div><dt>${esc(row.group)}</dt><dd>${esc(row.items.join(', '))}</dd></div>`).join('\n'),
     writingLead: inline(writing.lead),

@@ -4,7 +4,7 @@
     "name": "Shrikrishnan Balakrishnan",
     "shortName": "Shrikrishnan B.",
     "title": "Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai",
-    "description": "Shrikrishnan Balakrishnan is a senior Java backend developer in Chennai. 6+ years building and running backend services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+    "description": "Senior Java backend developer in Chennai with 6+ years. Quarkus, Spring Boot, AWS, Terraform and AI agents. 80%+ shorter startup time, 90% less release effort.",
     "shareDescription": "Java backend developer who owns services end to end: Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
     "ogImage": "https://shrikrishnan.me/resource/og-image.png",
     "ogImageAlt": "Shrikrishnan Balakrishnan, senior Java backend developer",
@@ -51,6 +51,27 @@
     "links": ["linkedin", "github"]
   },
 
+  "highlights": [
+    {
+      "value": "80%+",
+      "label": "shorter startup time after moving a Spring Jersey platform to Quarkus"
+    },
+    {
+      "value": "90%",
+      "label": "less release effort with reusable GitHub Actions workflows"
+    },
+    {
+      "value": "578M",
+      "label": "records migrated from DB2 to PostgreSQL with zero downtime"
+    },
+    { "value": "100+", "label": "security and code quality findings resolved" },
+    { "value": "8+", "label": "AI developer agents built on GitHub Copilot" },
+    {
+      "value": "10,000+",
+      "label": "concurrent users supported at 99.9% uptime"
+    }
+  ],
+
   "about": [
     "I am a Java backend developer with six-plus years of experience: REST APIs, microservices, data pipelines and the cloud infrastructure underneath them. Since 2025 I have been at BMW Techworks India, where I design, build, deploy and monitor services with Quarkus, PostgreSQL, Flyway, AWS and Terraform, plus Angular for the front end when needed.",
     "A growing part of the job is making delivery faster and safer. That means shared GitHub Actions workflows, code quality and security gates, and AI agents (GitHub Copilot custom agents, skills and Python-based MCP servers) that take over repetitive work, on the front end as well as the back end. If you are hiring for Java backend work, or want to talk about developer tooling, email me."
@@ -65,8 +86,10 @@
       "bullets": [
         "Build and run cloud-native full-stack applications with Java, Quarkus, Spring Boot, Angular, TypeScript, PostgreSQL and AWS.",
         "Migrated a legacy Spring Jersey platform to Quarkus. Startup time improved by more than 80%, with lower memory use and higher throughput.",
+        "Designed and built 4+ production microservices around SOLID principles and clean architecture, plus reusable Angular components.",
         "Provisioned the AWS setup with Terraform: RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, ElastiCache and S3.",
         "Wrote reusable GitHub Actions workflows for build, test, SonarQube, security scanning, Docker images and deployments. Release effort dropped by about 90%.",
+        "Resolved 100+ code quality and security findings across application code, infrastructure and pipelines with SonarQube, CodeQL, GitHub Advanced Security and Wiz.",
         "Built 8+ AI developer agents on GitHub Copilot (agent files, skills, MCP servers) for Jira-to-pull-request and repository automation, and use agents on the Angular front end for Figma-to-component work and Playwright tests."
       ],
       "stack": [
