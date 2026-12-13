@@ -69,7 +69,10 @@
     {
       "value": "10,000+",
       "label": "concurrent users supported at 99.9% uptime"
-    }
+    },
+    { "value": "3,200+", "label": "commits across 41 team repositories since August 2025" },
+    { "value": "470+", "label": "pull requests merged since August 2025" },
+    { "value": "27+", "label": "repositories running the shared CI/CD workflows I build and maintain" }
   ],
 
   "about": [
@@ -85,6 +88,7 @@
       "end": null,
       "bullets": [
         "Build and run cloud-native full-stack applications with Java, Quarkus, Spring Boot, Angular, TypeScript, PostgreSQL and AWS.",
+        "Contribute across 41 team repositories, 13 of them Quarkus-based, with 3,200+ commits and 470+ merged pull requests since August 2025.",
         "Migrated a legacy Spring Jersey platform to Quarkus. Startup time improved by more than 80%, with lower memory use and higher throughput.",
         "Designed and built 4+ production microservices around SOLID principles and clean architecture, plus reusable Angular components.",
         "Provisioned the AWS setup with Terraform: RDS, Glue, Athena, CloudFront, CloudWatch, IAM, VPC, ElastiCache and S3.",
