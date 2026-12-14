@@ -1,0 +1,26 @@
+# Shrikrishnan Balakrishnan
+
+> Senior Java backend developer with 7+ years of experience building and running services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.
+
+Based in Chennai, India. Currently Senior Software Development Engineer at BMW Techworks India Pvt Ltd.
+
+## Pages
+- [Home](https://shrikrishnan.me/): about, results, experience, skills, contact
+- [Profiles and links](https://shrikrishnan.me/profiles/): GitHub, LinkedIn, LeetCode and other profiles
+
+## Skills
+- Backend: Java 21, Quarkus (REST, Hibernate and Panache, SmallRye), Spring Boot, Spring Cloud, Hibernate, JPA, EclipseLink, Querydsl, microservices, Apache Kafka
+- APIs and security: REST, OpenAPI and Swagger, OAuth2 and OpenID Connect, JWT, API Gateway
+- Data: PostgreSQL, Flyway, Redis, MySQL, DB2, SQL, AWS Glue, PySpark, Amazon Athena, Apache Iceberg, Lake Formation
+- Cloud and delivery: AWS (RDS, S3, Glue, Athena, Lambda, EventBridge, CloudWatch, IAM, VPC, CloudFront, ElastiCache), Terraform, Docker, Kubernetes, ArgoCD, GitHub Actions
+- Quality and security: Maven, JUnit, Mockito, JaCoCo, SonarQube, CodeQL, GitHub Advanced Security, Wiz, Dependabot, Trivy, Playwright
+- Observability: Grafana, Loki, Prometheus, CloudWatch, alerting as code
+- AI-assisted engineering: GitHub Copilot (custom agents, skills, instructions), MCP servers in Python, LangGraph, local LLMs with Ollama, Jira and Confluence automation
+- Frontend: Angular, TypeScript, Figma design-to-code with agents, Playwright browser tests
+- Scripting and tools: Python, FastAPI, PowerShell, Bash, Git, GitHub, Jira, Confluence, Mermaid
+
+## Contact
+- Email: b.shrikrishnan@gmail.com
+- LinkedIn: https://www.linkedin.com/in/shrikrishnanbalakrishnan/
+- GitHub: https://github.com/shrikrishnan
+- LeetCode: https://leetcode.com/u/shrikrishnan_balakrishnan/

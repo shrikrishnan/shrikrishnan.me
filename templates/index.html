@@ -15,6 +15,8 @@
   <link rel="canonical" href="{{url}}">
 
   <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="{{firstName}}">
+  <meta property="profile:last_name" content="{{lastName}}">
   <meta property="og:site_name" content="{{name}}">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{shareDescription}}">
@@ -51,7 +53,7 @@
   </script>
 </head>
 
-<body>
+<body data-periods="{{periods}}">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -64,9 +66,10 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
+          {{navBlog}}
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
     </div>
   </header>
 
@@ -76,15 +79,15 @@
       <section class="hero has-portrait" id="top">
         <img class="portrait" src="{{portraitSrc}}" width="160" height="160" alt="{{portraitAlt}}" fetchpriority="high">
         <div class="hero-text">
-          <h1>{{name}}</h1>
-          <p class="role">{{roleLine}}</p>
+          <h1>{{name}} <span class="role">{{roleLine}}</span></h1>
           <p class="lede">{{lede}}</p>
           <ul class="actions">
             {{heroActions}}
           </ul>
           <p class="facts">
-            <span id="experience-timer" data-periods="{{periods}}">{{experienceYears}}</span> of experience · Currently at {{employerShort}}
+            <span class="js-experience">{{experienceYears}}</span> of experience · Currently at {{employerShort}}
           </p>
+          <pre class="terminal" aria-hidden="true"><code>{{terminal}}</code></pre>
         </div>
       </section>
 
@@ -105,7 +108,7 @@
       </section>
 
       <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
+        <h2 id="experience-title">Work experience</h2>
         <div class="body">
 
           {{experience}}
@@ -114,7 +117,7 @@
       </section>
 
       <section id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
+        <h2 id="skills-title">Skills and tech stack</h2>
         <div class="body">
           <dl class="skills">
             {{skills}}
@@ -123,7 +126,7 @@
       </section>
 
       <section id="writing" aria-labelledby="writing-title">
-        <h2 id="writing-title">Writing</h2>
+        <h2 id="writing-title">Blog and writing</h2>
         <div class="body">
           <p>{{writingLead}}</p>
           <ul class="plain">
@@ -158,6 +161,8 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; <span id="current-year">{{year}}</span> {{name}}</p>
+      <p>Last updated <time id="last-updated" datetime="{{updatedISO}}">{{updatedText}}</time> (<span id="last-updated-ago">{{updatedAgo}}</span>)</p>
+      <p><a href="{{repoUrl}}" target="_blank" rel="noopener">View the source on GitHub</a>. Plain HTML, CSS and a small Node build script.</p>
     </div>
   </footer>
 

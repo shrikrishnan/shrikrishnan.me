@@ -5,6 +5,8 @@
   --rule: #d9d3c8;
   --accent: #b4431c;
   --on-accent: #ffffff;
+  --panel: #efeae2;
+  --dot: rgba(29, 27, 24, 0.1);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
@@ -18,6 +20,8 @@
   --rule: #34312c;
   --accent: #e9a07a;
   --on-accent: #151412;
+  --panel: #1c1a17;
+  --dot: rgba(232, 227, 218, 0.07);
   color-scheme: dark;
 }
 
@@ -35,7 +39,9 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--ink);
   font: 1.0625rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -192,7 +198,7 @@ a:hover {
 }
 
 h1 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 1.25rem;
   font-family: var(--serif);
   font-weight: 600;
   font-size: clamp(2.25rem, 6vw, 3.5rem);
@@ -200,10 +206,15 @@ h1 {
   letter-spacing: -0.01em;
 }
 
-.role {
-  margin: 0 0 1.5rem;
+h1 .role {
+  display: block;
+  margin-top: 0.6rem;
   color: var(--muted);
+  font-family: var(--sans);
+  font-weight: 400;
   font-size: 1.1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .lede {
@@ -244,6 +255,30 @@ h1 {
   font-size: 0.85rem;
 }
 
+.terminal {
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 0.82rem/1.7 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal code {
+  font: inherit;
+}
+
+.terminal .prompt {
+  color: var(--accent);
+}
+
+.terminal .out {
+  color: var(--muted);
+}
+
 /* Sections */
 section:not(.hero) {
   padding: 2.5rem 0;
@@ -258,6 +293,11 @@ h2 {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+h2::before {
+  content: "// ";
+  color: var(--accent);
 }
 
 @media (min-width: 48rem) {
@@ -420,4 +460,8 @@ h3 {
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer p + p {
+  margin-top: 0.35rem;
 }

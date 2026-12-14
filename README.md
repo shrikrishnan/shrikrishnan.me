@@ -13,16 +13,18 @@ Single-page portfolio: about, experience, skills, writing and contact. Light/dar
 
 ## ✏️ Changing content
 1. Edit `data/profile.json` (name, role, experience, skills, writing topics, profile links) or the page layout in `templates/`.
-2. Run `npm run build` (same as `node scripts/build.mjs`). It rewrites `index.html` and `profiles/index.html`, the JSON-LD, and the cache-busting versions of `style.css` and `main.js`.
-3. Commit the JSON and the generated HTML together. `npm run check` fails if the generated files are out of date.
+2. Run `npm run build` (same as `node scripts/build.mjs`). It rewrites `index.html`, `profiles/index.html`, `sitemap.xml` (with today's date as `lastmod`), `llms.txt`, the JSON-LD, the "Last updated" time in the footer, and the cache-busting versions of `style.css` and `main.js`.
+3. Commit the JSON and the generated files together. `npm run check` fails if they are out of date.
 
-In text fields, `[label](https://example.com)` becomes a link.
+In text fields, `[label](https://example.com)` becomes a link and `{years}` becomes the whole years of experience, so the "7+ years" wording updates itself on every build. The live counter (years, months, days) is calculated in the browser from the job dates.
+
+When the blog goes live, set `blog.live` to `true`: the header gets a Blog link and the structured data describes the blog.
 
 ## 📁 Structure
 - `data/profile.json` — all page content (single source of truth)
 - `templates/` — page layouts with `{{placeholders}}`
 - `scripts/build.mjs` — renders the templates from the JSON
-- `index.html`, `profiles/index.html` — generated, do not edit by hand
+- `index.html`, `profiles/index.html`, `sitemap.xml`, `llms.txt` — generated, do not edit by hand
 - `style.css` — styling (light/dark, layout)
 - `main.js` — theme toggle and experience counter (shared with `profiles/`)
 - `404.html` — not-found page (served by GitHub Pages)

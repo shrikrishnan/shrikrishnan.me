@@ -54,7 +54,7 @@
           <li><a href="../#contact">Contact</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
     </div>
   </header>
 
@@ -74,6 +74,8 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; <span id="current-year">{{year}}</span> {{name}}</p>
+      <p>Last updated <time id="last-updated" datetime="{{updatedISO}}">{{updatedText}}</time> (<span id="last-updated-ago">{{updatedAgo}}</span>)</p>
+      <p><a href="{{repoUrl}}" target="_blank" rel="noopener">View the source on GitHub</a>. Plain HTML, CSS and a small Node build script.</p>
     </div>
   </footer>
 

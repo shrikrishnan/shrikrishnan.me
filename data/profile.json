@@ -1,10 +1,11 @@
 {
   "site": {
     "url": "https://shrikrishnan.me/",
+    "repo": "https://github.com/shrikrishnan/shrikrishnan.me",
     "name": "Shrikrishnan Balakrishnan",
     "shortName": "Shrikrishnan B.",
     "title": "Shrikrishnan Balakrishnan | Senior Java Backend Developer, Chennai",
-    "description": "Senior Java backend developer in Chennai with 6+ years. Quarkus, Spring Boot, AWS, Terraform and AI agents. 80%+ shorter startup time, 90% less release effort.",
+    "description": "Senior Java backend developer in Chennai with {years}+ years. Quarkus, Spring Boot, AWS, Terraform and AI agents. 80%+ shorter startup time, 90% less release effort.",
     "shareDescription": "Java backend developer who owns services end to end: Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
     "ogImage": "https://shrikrishnan.me/resource/og-image.png",
     "ogImageAlt": "Shrikrishnan Balakrishnan, senior Java backend developer",
@@ -13,8 +14,11 @@
 
   "person": {
     "role": "Senior Java backend developer",
+    "firstName": "Shrikrishnan",
+    "lastName": "Balakrishnan",
     "jobTitle": "Senior Software Development Engineer",
-    "description": "Senior Java backend developer with 6+ years of experience building and running services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
+    "occupation": "Senior Java Backend Developer",
+    "description": "Senior Java backend developer with {years}+ years of experience building and running services end to end with Quarkus, Spring Boot, AWS, Terraform, CI/CD and AI agents.",
     "city": "Chennai",
     "country": "IN",
     "locationText": "Chennai, India",
@@ -46,9 +50,26 @@
     }
   },
 
+  "blog": {
+    "url": "https://blogs.shrikrishnan.me",
+    "name": "Shrikrishnan Balakrishnan, engineering blog",
+    "live": false
+  },
+
   "hero": {
     "lede": "I own backend services end to end: Java on Quarkus and Spring Boot, the AWS infrastructure under them in Terraform, and the pipelines, security gates and AI agents that ship them. When a feature needs a front end, I build that in Angular too, with AI agents doing the repetitive parts: Figma designs to components, and Playwright tests.",
-    "links": ["linkedin", "github"]
+    "links": ["linkedin", "github"],
+    "terminal": [
+      {
+        "cmd": "whoami",
+        "out": "shrikrishnan, senior java backend developer, chennai"
+      },
+      {
+        "cmd": "stack --current",
+        "out": "java 21 · quarkus · spring boot · postgresql · aws · terraform · github actions · copilot agents"
+      },
+      { "cmd": "uptime", "out": "up {experience}" }
+    ]
   },
 
   "highlights": [
@@ -76,8 +97,9 @@
   ],
 
   "about": [
-    "I am a Java backend developer with six-plus years of experience: REST APIs, microservices, data pipelines and the cloud infrastructure underneath them. Since 2025 I have been at BMW Techworks India, where I design, build, deploy and monitor services with Quarkus, PostgreSQL, Flyway, AWS and Terraform, plus Angular for the front end when needed.",
-    "A growing part of the job is making delivery faster and safer. That means shared GitHub Actions workflows, code quality and security gates, and AI agents (GitHub Copilot custom agents, skills and Python-based MCP servers) that take over repetitive work, on the front end as well as the back end. If you are hiring for Java backend work, or want to talk about developer tooling, email me."
+    "I am a Java backend developer with {years}+ years of experience: REST APIs, microservices, data pipelines and the cloud infrastructure underneath them. Since 2025 I have been at BMW Techworks India, where I design, build, deploy and monitor services with Quarkus, PostgreSQL, Flyway, AWS and Terraform, plus Angular for the front end when needed.",
+    "A growing part of the job is making delivery faster and safer. That means shared GitHub Actions workflows, code quality and security gates, and AI agents (GitHub Copilot custom agents, skills and Python-based MCP servers) that take over repetitive work, on the front end as well as the back end. If you are hiring for Java backend work, or want to talk about developer tooling, email me.",
+    "Job titles that match my work: Java developer, senior backend developer, Quarkus developer, Spring Boot developer, microservices engineer, cloud-minded backend engineer, platform engineer, and AI-assisted engineering roles. I am based in Chennai."
   ],
 
   "experience": [
