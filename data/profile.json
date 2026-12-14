@@ -56,6 +56,45 @@
     "live": true
   },
 
+  "play": {
+    "title": "Play | Shrikrishnan Balakrishnan",
+    "heading": "Player 1: Shrikrishnan",
+    "description": "A playable version of Shrikrishnan Balakrishnan's resume: open achievements, inspect skills and level up. Java backend developer in Chennai.",
+    "shareDescription": "My resume as a small game: a character sheet, achievements and a skill tree.",
+    "lede": "My resume as a small game. Open the achievements, inspect the skills and see how far you get. Everything here is also on the [home page](../) as plain text.",
+    "class": "Java Backend Engineer",
+    "weapon": "Java 21 + Quarkus",
+    "companion": "GitHub Copilot agents",
+    "quests": [
+      "Ship Java 21 services on Quarkus, PostgreSQL and AWS.",
+      "Build Copilot custom agents, skills and Python MCP servers that take over repetitive engineering work.",
+      "Write about it on the [blog](https://blogs.shrikrishnan.me)."
+    ],
+    "achievements": [
+      { "title": "Cold Start Slayer", "icon": "bolt", "highlight": 0 },
+      { "title": "Release Wizard", "icon": "package", "highlight": 1 },
+      { "title": "Zero-Downtime Mover", "icon": "database", "highlight": 2 },
+      { "title": "Agent Forger", "icon": "robot", "highlight": 4 },
+      { "title": "Gatekeeper", "icon": "shield", "highlight": 3 },
+      { "title": "Crowd Control", "icon": "users", "highlight": 5 }
+    ],
+    "wordsmith": {
+      "title": "Wordsmith",
+      "goal": 10,
+      "text": "Publish 10 posts on the blog."
+    },
+    "skills": [
+      { "name": "Java", "match": ["Java", "Core Java"] },
+      { "name": "Spring Boot", "match": ["Spring Boot"] },
+      { "name": "PostgreSQL", "match": ["PostgreSQL"] },
+      { "name": "Kafka", "match": ["Kafka"] },
+      { "name": "AWS", "match": ["AWS"] },
+      { "name": "Angular", "match": ["Angular"] },
+      { "name": "Quarkus", "match": ["Quarkus"] },
+      { "name": "Terraform", "match": ["Terraform"] }
+    ]
+  },
+
   "hero": {
     "lede": "I own backend services end to end: Java on Quarkus and Spring Boot, the AWS infrastructure under them in Terraform, and the pipelines, security gates and AI agents that ship them. When a feature needs a front end, I build that in Angular too, with AI agents doing the repetitive parts: Figma designs to components, and Playwright tests.",
     "links": ["linkedin", "github"],
@@ -91,9 +130,15 @@
       "value": "10,000+",
       "label": "concurrent users supported at 99.9% uptime"
     },
-    { "value": "3,200+", "label": "commits across 41 team repositories since August 2025" },
+    {
+      "value": "3,200+",
+      "label": "commits across 41 team repositories since August 2025"
+    },
     { "value": "470+", "label": "pull requests merged since August 2025" },
-    { "value": "27+", "label": "repositories running the shared CI/CD workflows I build and maintain" }
+    {
+      "value": "27+",
+      "label": "repositories running the shared CI/CD workflows I build and maintain"
+    }
   ],
 
   "about": [

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Generated from data/profile.json by scripts/build.mjs. Edit the JSON or templates/play.html, not this file. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}}</title>
+
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="{{name}}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{pageUrl}}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{shareDescription}}">
+  <meta property="og:url" content="{{pageUrl}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="48x48" href="../resource/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../resource/shri-32-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../resource/shri-16-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../resource/apple-touch-icon.png">
+
+  <script>
+    // Runs before first paint so the page does not flash the wrong theme or the unlocked state.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v={{cssVersion}}" />
+  <link rel="stylesheet" href="./play.css?v={{playCssVersion}}" />
+</head>
+
+<body class="play" data-periods="{{periods}}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="start-screen" id="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <p class="start-kicker">Player 1</p>
+      <p class="start-title" id="start-title">{{name}}</p>
+      <p class="start-sub">{{roleLine}}</p>
+      <p class="press" aria-hidden="true">&gt; press start</p>
+      <div class="start-actions">
+        <button class="btn primary" id="start-btn" type="button">Press start</button>
+        <a class="btn" href="../">Skip the game</a>
+      </div>
+      <p class="start-note">Progress is saved in this browser only.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../">{{shortName}}</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hud" aria-label="Game status">
+      <div class="wrap hud-in">
+        <span class="hud-level">LVL <b data-hud-level>{{level}}</b></span>
+        <span class="xp" role="img" aria-label="Progress to level {{nextLevel}}: {{xpPct}} percent"><i data-hud-xp style="--pct:{{xpPct}}%"></i></span>
+        <span class="hud-stat">Score <b data-hud-score>0000</b></span>
+        <span class="hud-stat">Unlocked <b data-hud-unlocked>0</b>/{{achCount}}</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <section class="hero" id="top">
+        <h1>{{heading}} <span class="role">{{roleLine}}</span></h1>
+        <p class="lede">{{lede}}</p>
+      </section>
+
+      <section id="sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title">Character sheet</h2>
+        <div class="body sheet">
+          <svg class="hex" viewBox="0 0 132 132" role="img" aria-label="Level {{level}}">
+            <polygon points="{{hexOuter}}" class="hex-outer" />
+            <polygon points="{{hexInner}}" class="hex-inner" />
+            <text x="66" y="50" text-anchor="middle" class="hex-lvl">LVL</text>
+            <text x="66" y="92" text-anchor="middle" class="hex-num" data-hex-level>{{level}}</text>
+          </svg>
+          <div>
+            <p class="sheet-name">{{name}}</p>
+            <p class="sheet-xp">
+              <span class="xp xp-wide" role="img" aria-label="Progress to level {{nextLevel}}: {{xpPct}} percent"><i data-sheet-xp style="--pct:{{xpPct}}%"></i></span>
+              <span class="sheet-caption"><span data-sheet-playtime>{{playtime}}</span> of playtime · <span data-sheet-pct>{{xpPct}}</span>% to LVL <span data-sheet-next>{{nextLevel}}</span></span>
+            </p>
+            <dl class="stats">
+              <div><dt>Class</dt><dd>{{class}}</dd></div>
+              <div><dt>Guild</dt><dd>{{employerShort}}</dd></div>
+              <div><dt>Zone</dt><dd>{{locationText}}</dd></div>
+              <div><dt>Main weapon</dt><dd>{{weapon}}</dd></div>
+              <div><dt>Companion</dt><dd>{{companion}}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="quests" aria-labelledby="quests-title">
+        <h2 id="quests-title">Active quests</h2>
+        <div class="body">
+          <ul class="quests">
+            {{quests}}
+          </ul>
+        </div>
+      </section>
+
+      <section id="achievements" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements</h2>
+        <div class="body">
+          <p class="hint js-only">Click a card to open it. Each one is +100 score.</p>
+          <ul class="ach-grid">
+            {{achievements}}
+          </ul>
+        </div>
+      </section>
+
+      <section id="skill-tree" aria-labelledby="skill-tree-title">
+        <h2 id="skill-tree-title">Skill tree</h2>
+        <div class="body">
+          <p class="hint">1 slot = 1 year of hands-on use, counted from the jobs on the <a href="../#experience">home page</a>.<span class="js-only"> Click a skill to inspect it (+25 score).</span></p>
+          <ul class="skill-grid">
+            {{skills}}
+          </ul>
+          <p class="skill-detail js-only" id="skill-detail" role="status" aria-live="polite">Pick a skill to see where I used it.</p>
+        </div>
+      </section>
+
+      <section id="inventory" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Inventory</h2>
+        <div class="body">
+          <dl class="skills">
+            {{inventory}}
+          </dl>
+        </div>
+      </section>
+
+      <section id="continue" aria-labelledby="continue-title">
+        <h2 id="continue-title">Continue?</h2>
+        <div class="body cont">
+          <p class="count js-only" id="count" aria-hidden="true">9</p>
+          <p class="cont-text">Join the party. I am always up for Java backend work and developer tooling.</p>
+          <ul class="actions">
+            {{contactActions}}
+          </ul>
+          <p class="facts js-only" id="final">Score <b id="final-score">0000</b> · Rank <b id="final-rank">Rookie</b></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="current-year">{{year}}</span> {{name}}</p>
+      <p class="js-only"><button class="linkish" id="reset" type="button">Reset progress</button> · Psst: the Konami code still works.</p>
+      <p>Last updated <time id="last-updated" datetime="{{updatedISO}}">{{updatedText}}</time> (<span id="last-updated-ago">{{updatedAgo}}</span>)</p>
+      <p><a href="{{repoUrl}}" target="_blank" rel="noopener">View the source on GitHub</a>. Plain HTML, CSS and a small Node build script.</p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="play-data">{{playData}}</script>
+  <script src="../main.js?v={{jsVersion}}" defer></script>
+  <script src="./play.js?v={{playJsVersion}}" defer></script>
+</body>
+
+</html>

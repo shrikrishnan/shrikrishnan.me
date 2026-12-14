@@ -1,5 +1,5 @@
 // Renders data/profile.json into static HTML so the content is in the served page, not fetched in the browser.
-// Usage: node scripts/build.mjs            write index.html, profiles/index.html and sitemap.xml
+// Usage: node scripts/build.mjs            write index.html, profiles/index.html, play/index.html and sitemap.xml
 //        node scripts/build.mjs --check    exit 1 if the generated files are out of date
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -284,6 +284,137 @@ function renderProfiles() {
   return fill(readText('templates/profiles.html'), values);
 }
 
+// Icons for the achievement cards (24x24 line icons, stroke styled in play.css).
+const PLAY_ICONS = {
+  bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  package: 'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10',
+  database: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  robot: 'M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 8V4 M9 13v1 M15 13v1 M9 17h6',
+  shield: 'M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z M8.5 12l2.5 2.5L16 9.5',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6 M17 4.2a3.5 3.5 0 0 1 0 6.6 M18 14.3c2.3.6 4 2.5 4 4.7',
+  pen: 'M4 20l4-1 11-11-3-3L5 16z M14 6l3 3'
+};
+const SKILL_SLOTS = 8;
+
+function playIcon(name) {
+  if (!(name in PLAY_ICONS)) throw new Error(`Unknown play icon: ${name}`);
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${PLAY_ICONS[name]}"/></svg>`;
+}
+
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function hexPoints(cx, cy, r) {
+  return Array.from({ length: 6 }, (_, i) => {
+    const angle = ((60 * i - 90) * Math.PI) / 180;
+    return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+  }).join(' ');
+}
+
+function renderPlay() {
+  const { site, person, links, blog, experience, highlights, skills, play } = data;
+  const exp = totalExperience(experience);
+  const xpPct = Math.min(100, Math.round(((exp.months * 30 + exp.days) / 365) * 100));
+
+  const achievements = play.achievements.map((item) => {
+    const result = highlights[item.highlight];
+    if (!result) throw new Error(`play.achievements "${item.title}" points at a missing highlight`);
+    return [
+      `<li class="ach" data-id="${esc(slug(item.title))}">`,
+      `  <span class="medal">${playIcon(item.icon)}</span>`,
+      '  <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>',
+      `  <h3 class="ach-title">${esc(item.title)}</h3>`,
+      `  <p class="ach-text">${esc(result.value)} ${inline(result.label)}</p>`,
+      '  <p class="ach-hint">Click to open</p>',
+      '</li>'
+    ].join('\n');
+  });
+  achievements.push([
+    '<li class="ach ach-live" data-live="posts">',
+    `  <span class="medal">${playIcon('pen')}</span>`,
+    '  <span class="ach-tag">Locked</span>',
+    `  <h3 class="ach-title">${esc(play.wordsmith.title)}</h3>`,
+    `  <p class="ach-text">${esc(play.wordsmith.text)}</p>`,
+    '  <p class="ach-progress"><span class="bar"><i data-posts-bar style="--pct:0%"></i></span><span class="ach-count" data-posts-count></span></p>',
+    '</li>'
+  ].join('\n'));
+
+  const skillRows = play.skills.map((skill) => {
+    const used = experience.filter((job) => job.stack.some((item) => skill.match.includes(item)));
+    if (!used.length) throw new Error(`play.skills "${skill.name}" matches no job stack`);
+    const t = totalExperience(used);
+    const yrs = Math.round((t.years + t.months / 12 + t.days / 365) * 10) / 10;
+    const slots = Array.from({ length: SKILL_SLOTS }, (_, k) =>
+      `<i style="--fill:${Math.max(0, Math.min(1, yrs - k)).toFixed(2)}"></i>`).join('');
+    return [
+      `<li class="skill" data-skill="${esc(skill.name)}">`,
+      `  <span class="skill-name">${esc(skill.name)}</span>`,
+      `  <span class="slots" aria-hidden="true">${slots}</span>`,
+      `  <span class="skill-years">${yrs.toFixed(1)} yrs</span>`,
+      `  <span class="skill-where">${esc(used.map((job) => job.company).join(', '))}</span>`,
+      '</li>'
+    ].join('\n');
+  });
+
+  const resumeHref = `../${person.resume.file.replace(/^\.\//, '')}`;
+  const contactActions = [
+    `<li><a class="primary" href="mailto:${esc(person.email)}">Say hello</a></li>`,
+    `<li>${link(links.linkedin.url, links.linkedin.label, true)}</li>`,
+    `<li>${link(links.github.url, links.github.label, true)}</li>`,
+    `<li><a href="${esc(resumeHref)}" download="${esc(person.resume.downloadName)}">Download resume (PDF)</a></li>`
+  ].join('\n');
+
+  const playData = JSON.stringify({
+    jobs: experience.map(({ company, start, end, stack }) => ({ company, start, end, stack })),
+    skills: play.skills,
+    achievements: play.achievements.map(({ title }) => ({ id: slug(title), title })),
+    posts: { goal: play.wordsmith.goal, feed: blog.live ? `${blog.url}/rss.xml` : null },
+    slots: SKILL_SLOTS,
+    points: { achievement: 100, skill: 25 }
+  }).replace(/</g, '\\u003c');
+
+  const values = {
+    ...stamp,
+    title: esc(play.title),
+    description: esc(play.description),
+    shareDescription: esc(play.shareDescription),
+    name: esc(site.name),
+    shortName: esc(site.shortName),
+    pageUrl: esc(`${site.url}play/`),
+    repoUrl: esc(site.repo),
+    ogImage: esc(site.ogImage),
+    cssVersion: fileVersion('style.css'),
+    jsVersion: fileVersion('main.js'),
+    playCssVersion: fileVersion('play/play.css'),
+    playJsVersion: fileVersion('play/play.js'),
+    periods: esc(JSON.stringify(experience.map(({ start, end }) => ({ start, end })))),
+    heading: esc(play.heading),
+    roleLine: esc(`${person.role}, ${person.city}`),
+    lede: inline(play.lede),
+    level: String(exp.years),
+    nextLevel: String(exp.years + 1),
+    xpPct: String(xpPct),
+    playtime: `${exp.years}y ${exp.months}m`,
+    hexOuter: hexPoints(66, 66, 62),
+    hexInner: hexPoints(66, 66, 52),
+    class: esc(play.class),
+    employerShort: esc(person.employerShort),
+    locationText: esc(person.locationText),
+    weapon: esc(play.weapon),
+    companion: esc(play.companion),
+    quests: play.quests
+      .map((quest) => `<li><span class="box" aria-hidden="true"></span><span>${inline(quest)}</span><span class="tag">in progress</span></li>`)
+      .join('\n'),
+    achievements: achievements.join('\n'),
+    achCount: String(play.achievements.length),
+    skills: skillRows.join('\n'),
+    inventory: skills.map((row) => `<div><dt>${esc(row.group)}</dt><dd>${esc(row.items.join(', '))}</dd></div>`).join('\n'),
+    contactActions,
+    playData,
+    year: String(now.getFullYear())
+  };
+  return fill(readText('templates/play.html'), values);
+}
+
 // A plain-text summary for AI assistants (llms.txt convention).
 function renderLlms() {
   const { site, person, links, skills } = data;
@@ -297,6 +428,7 @@ function renderLlms() {
     '## Pages',
     `- [Home](${site.url}): about, results, experience, skills, contact`,
     `- [Profiles and links](${site.url}profiles/): GitHub, LinkedIn, LeetCode and other profiles`,
+    `- [Play](${site.url}play/): the same resume as a small game with achievements and a skill tree`,
     '',
     '## Skills',
     ...skills.map((row) => `- ${row.group}: ${row.items.join(', ')}`),
@@ -312,12 +444,13 @@ function renderSitemap() {
   const lastmod = now.toISOString().slice(0, 10);
   const entry = (path, priority) =>
     `  <url>\n    <loc>${data.site.url}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry('', '1.0')}\n${entry('profiles/', '0.5')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry('', '1.0')}\n${entry('profiles/', '0.5')}\n${entry('play/', '0.4')}\n</urlset>\n`;
 }
 
 const outputs = {
   'index.html': renderIndex(),
   'profiles/index.html': renderProfiles(),
+  'play/index.html': renderPlay(),
   'sitemap.xml': renderSitemap(),
   'llms.txt': renderLlms()
 };

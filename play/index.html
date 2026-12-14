@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- Generated from data/profile.json by scripts/build.mjs. Edit the JSON or templates/play.html, not this file. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play | Shrikrishnan Balakrishnan</title>
+
+  <meta name="description" content="A playable version of Shrikrishnan Balakrishnan's resume: open achievements, inspect skills and level up. Java backend developer in Chennai.">
+  <meta name="author" content="Shrikrishnan Balakrishnan">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shrikrishnan.me/play/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shrikrishnan Balakrishnan">
+  <meta property="og:title" content="Play | Shrikrishnan Balakrishnan">
+  <meta property="og:description" content="My resume as a small game: a character sheet, achievements and a skill tree.">
+  <meta property="og:url" content="https://shrikrishnan.me/play/">
+  <meta property="og:image" content="https://shrikrishnan.me/resource/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="48x48" href="../resource/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../resource/shri-32-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../resource/shri-16-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../resource/apple-touch-icon.png">
+
+  <script>
+    // Runs before first paint so the page does not flash the wrong theme or the unlocked state.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=329d143c" />
+  <link rel="stylesheet" href="./play.css?v=ef710228" />
+</head>
+
+<body class="play" data-periods="[{&quot;start&quot;:&quot;2025-07-28&quot;,&quot;end&quot;:null},{&quot;start&quot;:&quot;2025-06-06&quot;,&quot;end&quot;:&quot;2025-07-25&quot;},{&quot;start&quot;:&quot;2023-08-16&quot;,&quot;end&quot;:&quot;2025-05-22&quot;},{&quot;start&quot;:&quot;2019-09-09&quot;,&quot;end&quot;:&quot;2023-06-29&quot;}]">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="start-screen" id="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="start-card">
+      <p class="start-kicker">Player 1</p>
+      <p class="start-title" id="start-title">Shrikrishnan Balakrishnan</p>
+      <p class="start-sub">Senior Java backend developer, Chennai</p>
+      <p class="press" aria-hidden="true">&gt; press start</p>
+      <div class="start-actions">
+        <button class="btn primary" id="start-btn" type="button">Press start</button>
+        <a class="btn" href="../">Skip the game</a>
+      </div>
+      <p class="start-note">Progress is saved in this browser only.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../">Shrikrishnan B.</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hud" aria-label="Game status">
+      <div class="wrap hud-in">
+        <span class="hud-level">LVL <b data-hud-level>7</b></span>
+        <span class="xp" role="img" aria-label="Progress to level 8: 8 percent"><i data-hud-xp style="--pct:8%"></i></span>
+        <span class="hud-stat">Score <b data-hud-score>0000</b></span>
+        <span class="hud-stat">Unlocked <b data-hud-unlocked>0</b>/6</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <section class="hero" id="top">
+        <h1>Player 1: Shrikrishnan <span class="role">Senior Java backend developer, Chennai</span></h1>
+        <p class="lede">My resume as a small game. Open the achievements, inspect the skills and see how far you get. Everything here is also on the <a href="../">home page</a> as plain text.</p>
+      </section>
+
+      <section id="sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title">Character sheet</h2>
+        <div class="body sheet">
+          <svg class="hex" viewBox="0 0 132 132" role="img" aria-label="Level 7">
+            <polygon points="66.0,4.0 119.7,35.0 119.7,97.0 66.0,128.0 12.3,97.0 12.3,35.0" class="hex-outer" />
+            <polygon points="66.0,14.0 111.0,40.0 111.0,92.0 66.0,118.0 21.0,92.0 21.0,40.0" class="hex-inner" />
+            <text x="66" y="50" text-anchor="middle" class="hex-lvl">LVL</text>
+            <text x="66" y="92" text-anchor="middle" class="hex-num" data-hex-level>7</text>
+          </svg>
+          <div>
+            <p class="sheet-name">Shrikrishnan Balakrishnan</p>
+            <p class="sheet-xp">
+              <span class="xp xp-wide" role="img" aria-label="Progress to level 8: 8 percent"><i data-sheet-xp style="--pct:8%"></i></span>
+              <span class="sheet-caption"><span data-sheet-playtime>7y 1m</span> of playtime · <span data-sheet-pct>8</span>% to LVL <span data-sheet-next>8</span></span>
+            </p>
+            <dl class="stats">
+              <div><dt>Class</dt><dd>Java Backend Engineer</dd></div>
+              <div><dt>Guild</dt><dd>BMW Techworks India</dd></div>
+              <div><dt>Zone</dt><dd>Chennai, India</dd></div>
+              <div><dt>Main weapon</dt><dd>Java 21 + Quarkus</dd></div>
+              <div><dt>Companion</dt><dd>GitHub Copilot agents</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="quests" aria-labelledby="quests-title">
+        <h2 id="quests-title">Active quests</h2>
+        <div class="body">
+          <ul class="quests">
+            <li><span class="box" aria-hidden="true"></span><span>Ship Java 21 services on Quarkus, PostgreSQL and AWS.</span><span class="tag">in progress</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>Build Copilot custom agents, skills and Python MCP servers that take over repetitive engineering work.</span><span class="tag">in progress</span></li>
+            <li><span class="box" aria-hidden="true"></span><span>Write about it on the <a href="https://blogs.shrikrishnan.me" target="_blank" rel="noopener">blog</a>.</span><span class="tag">in progress</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="achievements" aria-labelledby="achievements-title">
+        <h2 id="achievements-title">Achievements</h2>
+        <div class="body">
+          <p class="hint js-only">Click a card to open it. Each one is +100 score.</p>
+          <ul class="ach-grid">
+            <li class="ach" data-id="cold-start-slayer">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Cold Start Slayer</h3>
+              <p class="ach-text">80%+ shorter startup time after moving a Spring Jersey platform to Quarkus</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach" data-id="release-wizard">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Release Wizard</h3>
+              <p class="ach-text">90% less release effort with reusable GitHub Actions workflows</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach" data-id="zero-downtime-mover">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Zero-Downtime Mover</h3>
+              <p class="ach-text">578M records migrated from DB2 to PostgreSQL with zero downtime</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach" data-id="agent-forger">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 8V4 M9 13v1 M15 13v1 M9 17h6"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Agent Forger</h3>
+              <p class="ach-text">8+ AI developer agents built on GitHub Copilot</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach" data-id="gatekeeper">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z M8.5 12l2.5 2.5L16 9.5"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Gatekeeper</h3>
+              <p class="ach-text">100+ security and code quality findings resolved</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach" data-id="crowd-control">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6 M17 4.2a3.5 3.5 0 0 1 0 6.6 M18 14.3c2.3.6 4 2.5 4 4.7"/></svg></span>
+              <span class="ach-tag"><span class="t-locked">Locked</span><span class="t-open">Unlocked</span></span>
+              <h3 class="ach-title">Crowd Control</h3>
+              <p class="ach-text">10,000+ concurrent users supported at 99.9% uptime</p>
+              <p class="ach-hint">Click to open</p>
+            </li>
+            <li class="ach ach-live" data-live="posts">
+              <span class="medal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></span>
+              <span class="ach-tag">Locked</span>
+              <h3 class="ach-title">Wordsmith</h3>
+              <p class="ach-text">Publish 10 posts on the blog.</p>
+              <p class="ach-progress"><span class="bar"><i data-posts-bar style="--pct:0%"></i></span><span class="ach-count" data-posts-count></span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="skill-tree" aria-labelledby="skill-tree-title">
+        <h2 id="skill-tree-title">Skill tree</h2>
+        <div class="body">
+          <p class="hint">1 slot = 1 year of hands-on use, counted from the jobs on the <a href="../#experience">home page</a>.<span class="js-only"> Click a skill to inspect it (+25 score).</span></p>
+          <ul class="skill-grid">
+            <li class="skill" data-skill="Java">
+              <span class="skill-name">Java</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:0.10"></i></span>
+              <span class="skill-years">7.1 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd, Aspire Systems, Hapag-Lloyd AG, Wipro</span>
+            </li>
+            <li class="skill" data-skill="Spring Boot">
+              <span class="skill-name">Spring Boot</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:0.10"></i></span>
+              <span class="skill-years">7.1 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd, Aspire Systems, Hapag-Lloyd AG, Wipro</span>
+            </li>
+            <li class="skill" data-skill="PostgreSQL">
+              <span class="skill-name">PostgreSQL</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:1.00"></i><i style="--fill:0.30"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">3.3 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd, Aspire Systems, Hapag-Lloyd AG</span>
+            </li>
+            <li class="skill" data-skill="Kafka">
+              <span class="skill-name">Kafka</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:0.80"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">1.8 yrs</span>
+              <span class="skill-where">Hapag-Lloyd AG</span>
+            </li>
+            <li class="skill" data-skill="AWS">
+              <span class="skill-name">AWS</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:0.50"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">1.5 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd, Aspire Systems</span>
+            </li>
+            <li class="skill" data-skill="Angular">
+              <span class="skill-name">Angular</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:0.50"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">1.5 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd, Aspire Systems</span>
+            </li>
+            <li class="skill" data-skill="Quarkus">
+              <span class="skill-name">Quarkus</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:0.40"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">1.4 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd</span>
+            </li>
+            <li class="skill" data-skill="Terraform">
+              <span class="skill-name">Terraform</span>
+              <span class="slots" aria-hidden="true"><i style="--fill:1.00"></i><i style="--fill:0.40"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i><i style="--fill:0.00"></i></span>
+              <span class="skill-years">1.4 yrs</span>
+              <span class="skill-where">BMW Techworks India Pvt Ltd</span>
+            </li>
+          </ul>
+          <p class="skill-detail js-only" id="skill-detail" role="status" aria-live="polite">Pick a skill to see where I used it.</p>
+        </div>
+      </section>
+
+      <section id="inventory" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Inventory</h2>
+        <div class="body">
+          <dl class="skills">
+            <div><dt>Backend</dt><dd>Java 21, Quarkus (REST, Hibernate and Panache, SmallRye), Spring Boot, Spring Cloud, Hibernate, JPA, EclipseLink, Querydsl, microservices, Apache Kafka</dd></div>
+            <div><dt>APIs and security</dt><dd>REST, OpenAPI and Swagger, OAuth2 and OpenID Connect, JWT, API Gateway</dd></div>
+            <div><dt>Data</dt><dd>PostgreSQL, Flyway, Redis, MySQL, DB2, SQL, AWS Glue, PySpark, Amazon Athena, Apache Iceberg, Lake Formation</dd></div>
+            <div><dt>Cloud and delivery</dt><dd>AWS (RDS, S3, Glue, Athena, Lambda, EventBridge, CloudWatch, IAM, VPC, CloudFront, ElastiCache), Terraform, Docker, Kubernetes, ArgoCD, GitHub Actions</dd></div>
+            <div><dt>Quality and security</dt><dd>Maven, JUnit, Mockito, JaCoCo, SonarQube, CodeQL, GitHub Advanced Security, Wiz, Dependabot, Trivy, Playwright</dd></div>
+            <div><dt>Observability</dt><dd>Grafana, Loki, Prometheus, CloudWatch, alerting as code</dd></div>
+            <div><dt>AI-assisted engineering</dt><dd>GitHub Copilot (custom agents, skills, instructions), MCP servers in Python, LangGraph, local LLMs with Ollama, Jira and Confluence automation</dd></div>
+            <div><dt>Frontend</dt><dd>Angular, TypeScript, Figma design-to-code with agents, Playwright browser tests</dd></div>
+            <div><dt>Scripting and tools</dt><dd>Python, FastAPI, PowerShell, Bash, Git, GitHub, Jira, Confluence, Mermaid</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="continue" aria-labelledby="continue-title">
+        <h2 id="continue-title">Continue?</h2>
+        <div class="body cont">
+          <p class="count js-only" id="count" aria-hidden="true">9</p>
+          <p class="cont-text">Join the party. I am always up for Java backend work and developer tooling.</p>
+          <ul class="actions">
+            <li><a class="primary" href="mailto:b.shrikrishnan@gmail.com">Say hello</a></li>
+            <li><a href="https://www.linkedin.com/in/shrikrishnanbalakrishnan/" rel="me noopener" target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/shrikrishnan" rel="me noopener" target="_blank">GitHub</a></li>
+            <li><a href="../resource/shrikrishnan_7y_2m_backend_developer.pdf" download="Shrikrishnan_Balakrishnan_Resume.pdf">Download resume (PDF)</a></li>
+          </ul>
+          <p class="facts js-only" id="final">Score <b id="final-score">0000</b> · Rank <b id="final-rank">Rookie</b></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="current-year">2026</span> Shrikrishnan Balakrishnan</p>
+      <p class="js-only"><button class="linkish" id="reset" type="button">Reset progress</button> · Psst: the Konami code still works.</p>
+      <p>Last updated <time id="last-updated" datetime="2026-12-14T11:16:12.157Z">14 Dec 2026, 04:46 pm IST</time> (<span id="last-updated-ago">just now</span>)</p>
+      <p><a href="https://github.com/shrikrishnan/shrikrishnan.me" target="_blank" rel="noopener">View the source on GitHub</a>. Plain HTML, CSS and a small Node build script.</p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="play-data">{"jobs":[{"company":"BMW Techworks India Pvt Ltd","start":"2025-07-28","end":null,"stack":["Java","Quarkus","Spring Boot","Angular","TypeScript","Python","PostgreSQL","Flyway","AWS","Terraform","Docker","Kubernetes","ArgoCD","GitHub Actions","SonarQube","CodeQL","Wiz","Playwright","Grafana","Loki","OAuth2/OIDC","GitHub Copilot","MCP"]},{"company":"Aspire Systems","start":"2025-06-06","end":"2025-07-25","stack":["Java","Spring Boot","Spring Cloud","Eureka","JPA","Hibernate","PostgreSQL","Angular","AWS","Grafana","Trivy"]},{"company":"Hapag-Lloyd AG","start":"2023-08-16","end":"2025-05-22","stack":["Java","Spring Boot","JPA","EclipseLink","Querydsl","Kafka","PostgreSQL","DB2","Apache FreeMarker","Grafana"]},{"company":"Wipro","start":"2019-09-09","end":"2023-06-29","stack":["Core Java","JEE","Spring Boot","JPA","REST","SQL","Maven","JUnit","Mockito"]}],"skills":[{"name":"Java","match":["Java","Core Java"]},{"name":"Spring Boot","match":["Spring Boot"]},{"name":"PostgreSQL","match":["PostgreSQL"]},{"name":"Kafka","match":["Kafka"]},{"name":"AWS","match":["AWS"]},{"name":"Angular","match":["Angular"]},{"name":"Quarkus","match":["Quarkus"]},{"name":"Terraform","match":["Terraform"]}],"achievements":[{"id":"cold-start-slayer","title":"Cold Start Slayer"},{"id":"release-wizard","title":"Release Wizard"},{"id":"zero-downtime-mover","title":"Zero-Downtime Mover"},{"id":"agent-forger","title":"Agent Forger"},{"id":"gatekeeper","title":"Gatekeeper"},{"id":"crowd-control","title":"Crowd Control"}],"posts":{"goal":10,"feed":"https://blogs.shrikrishnan.me/rss.xml"},"slots":8,"points":{"achievement":100,"skill":25}}</script>
+  <script src="../main.js?v=86a40853" defer></script>
+  <script src="./play.js?v=25a7ed5b" defer></script>
+</body>
+
+</html>
