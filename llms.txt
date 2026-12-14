@@ -7,6 +7,7 @@ Based in Chennai, India. Currently Senior Software Development Engineer at BMW T
 ## Pages
 - [Home](https://shrikrishnan.me/): about, results, experience, skills, contact
 - [Profiles and links](https://shrikrishnan.me/profiles/): GitHub, LinkedIn, LeetCode and other profiles
+- [Play](https://shrikrishnan.me/play/): the same resume as a small game with achievements and a skill tree
 
 ## Skills
 - Backend: Java 21, Quarkus (REST, Hibernate and Panache, SmallRye), Spring Boot, Spring Cloud, Hibernate, JPA, EclipseLink, Querydsl, microservices, Apache Kafka
