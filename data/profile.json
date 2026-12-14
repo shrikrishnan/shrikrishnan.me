@@ -53,7 +53,7 @@
   "blog": {
     "url": "https://blogs.shrikrishnan.me",
     "name": "Shrikrishnan Balakrishnan, engineering blog",
-    "live": false
+    "live": true
   },
 
   "hero": {
@@ -336,7 +336,7 @@
   ],
 
   "writing": {
-    "lead": "I am setting up a blog at [blogs.shrikrishnan.me](https://blogs.shrikrishnan.me). It will cover what I work with day to day, written from real projects rather than rewritten documentation. First topics:",
+    "lead": "I write about what I work with day to day at [blogs.shrikrishnan.me](https://blogs.shrikrishnan.me), from real projects rather than rewritten documentation. Coming up:",
     "topics": [
       "Moving a Spring Jersey service to Quarkus: what changed and what the numbers were",
       "Reusable GitHub Actions workflows for a fleet of services",
@@ -345,7 +345,7 @@
       "Flyway migrations in CI: naming rules and the out-of-order trap",
       "Terraform for AWS Glue, Athena and the pieces around them"
     ],
-    "outro": "Until then, code is on [GitHub](https://github.com/shrikrishnan)."
+    "outro": "Code is on [GitHub](https://github.com/shrikrishnan)."
   },
 
   "education": [
