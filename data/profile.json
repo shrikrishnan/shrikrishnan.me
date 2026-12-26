@@ -381,16 +381,18 @@
   ],
 
   "writing": {
-    "lead": "I write about what I work with day to day at [blogs.shrikrishnan.me](https://blogs.shrikrishnan.me), from real projects rather than rewritten documentation. Coming up:",
+    "lead": "I write about what I work with day to day at [blogs.shrikrishnan.me](https://blogs.shrikrishnan.me), from real projects rather than rewritten documentation.",
+    "latestLabel": "Latest posts:",
+    "upcomingLabel": "Coming up:",
     "topics": [
       "Moving a Spring Jersey service to Quarkus: what changed and what the numbers were",
       "Reusable GitHub Actions workflows for a fleet of services",
       "Writing Copilot agents and skills that do real work, from agent files to Python MCP servers",
       "Building Angular front ends with agents: Figma to component to Playwright test",
-      "Flyway migrations in CI: naming rules and the out-of-order trap",
+      "Flyway migrations in CI: naming and ordering checks",
       "Terraform for AWS Glue, Athena and the pieces around them"
     ],
-    "outro": "Code is on [GitHub](https://github.com/shrikrishnan)."
+    "outro": "All posts are on the [blog](https://blogs.shrikrishnan.me). Code is on [GitHub](https://github.com/shrikrishnan)."
   },
 
   "education": [
@@ -566,7 +568,7 @@
         "links": [
           {
             "name": "Blog",
-            "note": "Launching soon",
+            "note": "Engineering notes",
             "url": "https://blogs.shrikrishnan.me"
           },
           {
