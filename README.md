@@ -20,10 +20,14 @@ In text fields, `[label](https://example.com)` becomes a link and `{years}` beco
 
 When the blog goes live, set `blog.live` to `true`: the header gets a Blog link and the structured data describes the blog.
 
+### Latest posts from the blog
+The "Blog and writing" section lists the newest posts of the blog. `node scripts/fetch-posts.mjs` reads `https://blogs.shrikrishnan.me/rss.xml` and writes the latest six posts to `data/posts.json`, and the build renders them (and lists them in the structured data). The workflow `.github/workflows/refresh-posts.yml` does both every day at 08:20 India time, 15 minutes after the blog deploys its 08:05 build. When the list changed, it rebuilds, commits the generated files and asks GitHub Pages for a build. Without a `data/posts.json` the section falls back to the planned topics in `writing.topics`.
+
 ## 📁 Structure
 - `data/profile.json` — all page content (single source of truth)
 - `templates/` — page layouts with `{{placeholders}}`
 - `scripts/build.mjs` — renders the templates from the JSON
+- `scripts/fetch-posts.mjs` — copies the newest blog posts from the feed into `data/posts.json`
 - `index.html`, `profiles/index.html`, `play/index.html`, `sitemap.xml`, `llms.txt` — generated, do not edit by hand
 - `style.css` — styling (light/dark, layout)
 - `main.js` — theme toggle and experience counter (shared with `profiles/` and `play/`)

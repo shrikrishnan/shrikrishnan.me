@@ -1,0 +1,42 @@
+name: Refresh latest posts
+
+on:
+  schedule:
+    # Every day at 08:20 India time, 15 minutes after the blog deploys its 08:05 build. GitHub cron is UTC.
+    - cron: "50 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-posts
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Read the blog feed
+        run: node scripts/fetch-posts.mjs
+
+      - name: Rebuild and publish when the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/posts.json; then
+            echo "No new posts, nothing to publish."
+            exit 0
+          fi
+          node scripts/build.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json index.html profiles/index.html play/index.html sitemap.xml llms.txt
+          git commit -m "chore: refresh the latest posts"
+          git push
+          # A push made with GITHUB_TOKEN may not start the Pages build, so ask for it.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::Could not request a Pages build."

@@ -393,6 +393,14 @@ h3 {
   padding-left: 0;
 }
 
+.post-date {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
 .stack {
   margin: 1rem 0 0;
   color: var(--muted);

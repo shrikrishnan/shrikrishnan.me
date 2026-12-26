@@ -1,0 +1,19 @@
+{
+  "posts": [
+    {
+      "title": "Reusable GitHub Actions workflows for many services",
+      "url": "https://blogs.shrikrishnan.me/posts/reusable-github-actions-workflows/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Why this blog runs on Astro, and where the posts live",
+      "url": "https://blogs.shrikrishnan.me/posts/why-this-blog-runs-on-astro/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Welcome: what I will write about here",
+      "url": "https://blogs.shrikrishnan.me/posts/welcome/",
+      "date": "2026-12-14"
+    }
+  ]
+}

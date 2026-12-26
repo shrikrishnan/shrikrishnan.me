@@ -59,6 +59,10 @@ const years = totalExperience(JSON.parse(rawData).experience).years;
 const data = JSON.parse(rawData, (_key, value) =>
   typeof value === 'string' ? value.replaceAll('{years}', String(years)) : value);
 
+// The newest blog posts. scripts/fetch-posts.mjs writes the file; without it the page lists the planned topics.
+const latestPosts = existsSync(join(root, 'data/posts.json')) ? JSON.parse(readText('data/posts.json')).posts : [];
+const postDate = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
 const esc = (value) => String(value)
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')
@@ -159,7 +163,15 @@ function jsonLd() {
       '@id': `${blog.url}/#blog`,
       url: blog.url,
       name: blog.name,
-      author: { '@id': personId }
+      author: { '@id': personId },
+      ...(latestPosts.length > 0 && {
+        blogPost: latestPosts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          url: post.url,
+          datePublished: post.date
+        }))
+      })
     });
   }
   // "<" is escaped so no string in the data can close the script element.
@@ -239,8 +251,10 @@ function renderIndex() {
       .join('\n'),
     experience: jobs,
     skills: skills.map((row) => `<div><dt>${esc(row.group)}</dt><dd>${esc(row.items.join(', '))}</dd></div>`).join('\n'),
-    writingLead: inline(writing.lead),
-    writingTopics: writing.topics.map((topic) => `<li>${inline(topic)}</li>`).join('\n'),
+    writingLead: `${inline(writing.lead)} ${esc(latestPosts.length > 0 ? writing.latestLabel : writing.upcomingLabel)}`,
+    writingTopics: latestPosts.length > 0
+      ? latestPosts.map((post) => `<li>${link(post.url, post.title)}<span class="post-date">${postDate(post.date)}</span></li>`).join('\n')
+      : writing.topics.map((topic) => `<li>${inline(topic)}</li>`).join('\n'),
     writingOutro: inline(writing.outro),
     education: education.map((item) => `<li><strong>${esc(item.title)}</strong> ${esc(item.text)}</li>`).join('\n'),
     contactIntro: inline(contact.intro),
