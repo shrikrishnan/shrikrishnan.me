@@ -1,6 +1,11 @@
 {
   "posts": [
     {
+      "title": "Two Python servers on one Windows port, and both start",
+      "url": "https://blogs.shrikrishnan.me/posts/two-python-servers-one-windows-port/",
+      "date": "2026-12-27"
+    },
+    {
       "title": "Reusable GitHub Actions workflows for many services",
       "url": "https://blogs.shrikrishnan.me/posts/reusable-github-actions-workflows/",
       "date": "2026-12-14"
