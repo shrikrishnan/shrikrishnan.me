@@ -1,6 +1,11 @@
 {
   "posts": [
     {
+      "title": "Why my release workflow never ran: GITHUB_TOKEN events",
+      "url": "https://blogs.shrikrishnan.me/posts/github-token-events-do-not-trigger-workflows/",
+      "date": "2026-12-29"
+    },
+    {
       "title": "Flyway checksum mismatch: never edit an applied migration",
       "url": "https://blogs.shrikrishnan.me/posts/never-edit-an-applied-flyway-migration/",
       "date": "2026-12-28"
