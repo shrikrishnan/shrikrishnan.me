@@ -1,6 +1,11 @@
 {
   "posts": [
     {
+      "title": "Who is blocking my migration? pg_blocking_pids in practice",
+      "url": "https://blogs.shrikrishnan.me/posts/postgres-pg-blocking-pids-migration-locks/",
+      "date": "2026-12-31"
+    },
+    {
       "title": "PowerShell 5.1 writes UTF-16 when you use > (I measured it)",
       "url": "https://blogs.shrikrishnan.me/posts/powershell-redirect-writes-utf-16/",
       "date": "2026-12-30"
@@ -23,11 +28,6 @@
     {
       "title": "Reusable GitHub Actions workflows for many services",
       "url": "https://blogs.shrikrishnan.me/posts/reusable-github-actions-workflows/",
-      "date": "2026-12-14"
-    },
-    {
-      "title": "Why this blog runs on Astro, and where the posts live",
-      "url": "https://blogs.shrikrishnan.me/posts/why-this-blog-runs-on-astro/",
       "date": "2026-12-14"
     }
   ]
