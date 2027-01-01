@@ -410,6 +410,16 @@
     }
   ],
 
+  "certifications": [
+    {
+      "name": "AWS Certified Developer – Associate",
+      "issuer": "Amazon Web Services",
+      "issued": "2026-12-31",
+      "expires": "2029-12-31",
+      "verifyUrl": "https://www.credly.com/badges/f6f501e2-24fd-4785-a705-7fda5bb266da/public_url"
+    }
+  ],
+
   "contact": {
     "intro": "Based in Chennai, India. Email is the quickest way to reach me.",
     "elsewhere": ["linkedin", "github", "leetcode"]

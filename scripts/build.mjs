@@ -111,7 +111,7 @@ const stamp = {
 };
 
 function jsonLd() {
-  const { site, person, links, knowsAbout, education, blog } = data;
+  const { site, person, links, knowsAbout, education, certifications, blog } = data;
   const personId = `${site.url}#person`;
   const graph = [
     {
@@ -151,6 +151,15 @@ function jsonLd() {
         skills: knowsAbout.join(', ')
       },
       alumniOf: education.map((item) => ({ '@type': item.schemaType, name: item.org })),
+      hasCredential: certifications.map((item) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: item.name,
+        credentialCategory: 'certification',
+        recognizedBy: { '@type': 'Organization', name: item.issuer },
+        dateCreated: item.issued,
+        expires: item.expires,
+        url: item.verifyUrl
+      })),
       address: { '@type': 'PostalAddress', addressLocality: person.city, addressCountry: person.country },
       knowsAbout,
       sameAs: Object.values(links).map((item) => item.url)
@@ -179,7 +188,7 @@ function jsonLd() {
 }
 
 function renderIndex() {
-  const { site, person, links, hero, about, experience, skills, writing, education, contact, blog } = data;
+  const { site, person, links, hero, about, experience, skills, writing, education, certifications, contact, blog } = data;
 
   const heroActions = [
     `<li><a class="primary" href="${esc(person.resume.file)}" download="${esc(person.resume.downloadName)}">Download resume (PDF)</a></li>`,
@@ -257,6 +266,8 @@ function renderIndex() {
       : writing.topics.map((topic) => `<li>${inline(topic)}</li>`).join('\n'),
     writingOutro: inline(writing.outro),
     education: education.map((item) => `<li><strong>${esc(item.title)}</strong> ${esc(item.text)}</li>`).join('\n'),
+    certifications: certifications.map((item) =>
+      `<li><strong>${esc(item.name)}</strong> ${esc(item.issuer)}, ${monthLabel(item.issued)}, valid until ${monthLabel(item.expires)}. ${link(item.verifyUrl, 'Verify on Credly')}</li>`).join('\n'),
     contactIntro: inline(contact.intro),
     contactItems,
     year: String(now.getFullYear())
@@ -431,7 +442,7 @@ function renderPlay() {
 
 // A plain-text summary for AI assistants (llms.txt convention).
 function renderLlms() {
-  const { site, person, links, skills } = data;
+  const { site, person, links, skills, certifications } = data;
   return [
     `# ${site.name}`,
     '',
@@ -440,12 +451,16 @@ function renderLlms() {
     `Based in ${person.locationText}. Currently ${person.jobTitle} at ${person.employer}.`,
     '',
     '## Pages',
-    `- [Home](${site.url}): about, results, experience, skills, contact`,
+    `- [Home](${site.url}): about, results, experience, skills, certifications, contact`,
     `- [Profiles and links](${site.url}profiles/): GitHub, LinkedIn, LeetCode and other profiles`,
     `- [Play](${site.url}play/): the same resume as a small game with achievements and a skill tree`,
     '',
     '## Skills',
     ...skills.map((row) => `- ${row.group}: ${row.items.join(', ')}`),
+    '',
+    '## Certifications',
+    ...certifications.map((item) =>
+      `- ${item.name}, ${item.issuer}, ${monthLabel(item.issued)} (valid until ${monthLabel(item.expires)}): ${item.verifyUrl}`),
     '',
     '## Contact',
     `- Email: ${person.email}`,
