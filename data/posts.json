@@ -1,6 +1,11 @@
 {
   "posts": [
     {
+      "title": "Removing quarkus-scheduler broke code that never imported it",
+      "url": "https://blogs.shrikrishnan.me/posts/removing-quarkus-scheduler-cron-utils-transitive/",
+      "date": "2027-01-02"
+    },
+    {
       "title": "Why my form POST arrived with Origin: null",
       "url": "https://blogs.shrikrishnan.me/posts/form-post-origin-null-referrer-policy/",
       "date": "2027-01-01"
@@ -24,11 +29,6 @@
       "title": "Flyway checksum mismatch: never edit an applied migration",
       "url": "https://blogs.shrikrishnan.me/posts/never-edit-an-applied-flyway-migration/",
       "date": "2026-12-28"
-    },
-    {
-      "title": "Two Python servers on one Windows port, and both start",
-      "url": "https://blogs.shrikrishnan.me/posts/two-python-servers-one-windows-port/",
-      "date": "2026-12-27"
     }
   ]
 }
